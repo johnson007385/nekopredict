@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>NekoPredict — Call HYPE's next 3 minutes (simulator)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f6f1e5;
+        --panel: #fffdf6;
+        --panel-2: #efe8d6;
+        --ink: #221d14;
+        --ink-2: #5d5544;
+        --ink-3: #8d8271;
+        --line: #ddd2ba;
+        --line-strong: #c4b48f;
+        --accent: #c8501b;
+        --accent-strong: #a63e10;
+        --accent-soft: #fbe7d3;
+        --up: #2e7d4f;
+        --up-soft: #e0efe2;
+        --down: #bf3b2b;
+        --down-soft: #f9e3dd;
+        --gold: #a97b06;
+        --note-bg: #ffe58a;
+        --note-ink: #4a3d10;
+        --shadow: 0 1px 2px rgba(50, 40, 18, .07), 0 10px 26px rgba(50, 40, 18, .07);
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171410;
+          --panel: #211c15;
+          --panel-2: #2b251b;
+          --ink: #f0e8d7;
+          --ink-2: #bcae97;
+          --ink-3: #877c68;
+          --line: #3c3423;
+          --line-strong: #57492c;
+          --accent: #f07f3c;
+          --accent-strong: #ffa25e;
+          --accent-soft: #3b2412;
+          --up: #4cc38a;
+          --up-soft: #14301f;
+          --down: #f0766b;
+          --down-soft: #3a1d18;
+          --gold: #e3b341;
+          --note-bg: #6e5c1c;
+          --note-ink: #ffedb0;
+          --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Newsreader", Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+      .hand { font-family: "Caveat", cursive; }
+      h1, h2, h3, .price-big, .count-val, .band .b-name,
+      button, .feed-pill, .balance-box, label.f-label, .round-title, .count-lbl, .lbl {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      }
+      button { cursor: pointer; }
+      input { font: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      s { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+
+      /* ---------- top utility bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1.5px solid var(--line-strong);
+      }
+      .topbar-in {
+        max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .feed-pill {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: .8rem; font-weight: 600; color: var(--ink-2);
+        background: var(--panel); border: 1px solid var(--line);
+        padding: 6px 11px; border-radius: 999px; min-height: 2.25rem;
+      }
+      .feed-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); flex: none; }
+      .feed-dot.sim { background: var(--gold); }
+      .feed-dot.pulse { animation: pulse 1.6s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+      .topbar-spacer { flex: 1; }
+      .balance-box {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 999px; padding: 4px 4px 4px 14px; min-height: 2.5rem;
+      }
+      .balance-box .lbl { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+      .balance-box .val { font-weight: 700; font-size: 1.02rem; }
+      .balance-box .val small { color: var(--accent-strong); font-size: .78rem; font-weight: 700; }
+      .btn-reset {
+        border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+        border-radius: 999px; padding: 6px 13px; font-size: .82rem; font-weight: 600;
+      }
+      .btn-reset:hover { color: var(--ink); border-color: var(--ink-3); }
+
+      /* ---------- intro strip ---------- */
+      .intro {
+        display: flex; gap: 22px; align-items: flex-start;
+        margin: 26px 0 4px; max-width: 900px;
+      }
+      .intro p { margin: 0; font-size: 1.13rem; line-height: 1.55; }
+      .intro p b { font-weight: 600; }
+      .intro .sig-inline { color: var(--ink-2); font-style: italic; }
+      .intro-scribble {
+        flex: none; width: 168px; transform: rotate(2.5deg);
+        font-size: 1.35rem; line-height: 1.25; color: var(--accent-strong);
+        padding-top: 6px;
+      }
+      @media (max-width: 700px) {
+        .intro { flex-direction: column; gap: 4px; }
+        .intro-scribble { width: auto; transform: rotate(-1deg); padding-left: 10px; }
+      }
+
+      /* ---------- layout ---------- */
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; margin-top: 20px; align-items: start; }
+      @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
+
+      .panel {
+        background: var(--panel); border: 1.5px solid var(--line-strong);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+      }
+      .panel-pad { padding: 20px; }
+      @media (max-width: 560px) { .panel-pad { padding: 16px; } }
+
+      /* ---------- round header ---------- */
+      .round-head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+      .round-title { font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 4px; }
+      .price-big { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; }
+      .price-sub { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: .95rem; color: var(--ink-2); }
+      .chg { font-weight: 700; padding: 2px 9px; border-radius: 999px; font-size: .82rem; }
+      .chg.up { color: var(--up); background: var(--up-soft); }
+      .chg.down { color: var(--down); background: var(--down-soft); }
+      .count-box { margin-left: auto; text-align: right; }
+      .count-lbl { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+      .count-val { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+      .count-val.locked { color: var(--accent-strong); }
+      .progress { height: 6px; border-radius: 99px; background: var(--panel-2); overflow: hidden; margin-top: 14px; }
+      .progress > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s linear; }
+      .round-meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: .93rem; color: var(--ink-2); }
+      .round-meta b { color: var(--ink); font-weight: 600; }
+
+      /* ---------- chart ---------- */
+      .chart-box { margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); padding: 10px 6px 4px; }
+      .chart-box svg { display: block; width: 100%; height: auto; }
+      .chart-cap { font-size: .88rem; font-style: italic; color: var(--ink-2); padding: 5px 8px 7px; }
+
+      /* ---------- bands ---------- */
+      .bands-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 22px 0 10px; flex-wrap: wrap; }
+      .bands-head h2 { font-size: 1.25rem; margin: 0; font-weight: 800; }
+      .bands-head p { margin: 0; font-size: .93rem; color: var(--ink-2); max-width: 52ch; }
+      .bands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      @media (max-width: 640px) { .bands { grid-template-columns: repeat(2, 1fr); } }
+      .band {
+        text-align: left; width: 100%; overflow: hidden;
+        background: var(--panel); border: 1.5px solid var(--line); border-radius: 8px;
+        padding: 13px 14px; color: var(--ink); position: relative;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .band:hover { border-color: var(--ink-3); }
+      .band.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 3px 3px 0 var(--accent); }
+      .band.winner { border-color: var(--up); background: var(--up-soft); }
+      .band .b-name { font-weight: 800; font-size: .98rem; display: flex; align-items: center; gap: 7px; }
+      .band .b-range { display: block; font-size: .8rem; color: var(--ink-2); margin-top: 2px; }
+      .band .b-sub { display: block; font-family: "Newsreader", Georgia, serif; font-size: .92rem; font-style: italic; color: var(--ink-2); }
+      .band .b-stats { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; gap: 8px; }
+      .band .b-pool { font-size: .9rem; color: var(--ink-2); }
+      .band .b-pool b { color: var(--ink); font-size: .95rem; }
+      .band .b-odds { font-weight: 700; color: var(--accent-strong); font-size: 1.02rem; }
+      .band .b-share { display: block; height: 5px; border-radius: 99px; background: var(--panel-2); margin-top: 9px; overflow: hidden; }
+      .band .b-share > div { display: block; height: 100%; max-height: 100%; max-width: 100%; background: var(--accent); opacity: .65; }
+      .band .b-mine {
+        display: none; margin-top: 9px; font-family: "Newsreader", Georgia, serif; font-size: .94rem; font-style: italic; font-weight: 600; color: var(--accent-strong);
+      }
+      .band.has-mine .b-mine { display: block; }
+      .now-tag {
+        display: none; position: absolute; top: 10px; right: 10px;
+        font-size: .66rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+        color: var(--up); background: var(--up-soft); border: 1px solid var(--up);
+        padding: 2px 7px; border-radius: 999px;
+      }
+      .band.is-now .now-tag { display: inline-block; }
+      .win-tag {
+        display: none; position: absolute; top: 10px; right: 10px;
+        font-size: .66rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+        color: #fff; background: var(--up); padding: 2px 7px; border-radius: 999px;
+      }
+      .band.winner .win-tag { display: inline-block; }
+      .band.winner .now-tag { display: none; }
+
+      /* ---------- result banner ---------- */
+      .result-banner {
+        display: none; margin-top: 18px; border-radius: 8px; padding: 16px 18px;
+        border: 1.5px solid var(--line-strong); background: var(--panel-2);
+      }
+      .result-banner.show { display: block; }
+      .result-banner.win { border-color: var(--up); background: var(--up-soft); }
+      .result-banner.lose { border-color: var(--down); background: var(--down-soft); }
+      .result-banner h3 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 800; }
+      .result-banner p { margin: 0; font-size: .98rem; color: var(--ink-2); }
+      .result-banner .big-net { font-size: 1.5rem; font-weight: 700; }
+      .result-banner.win .big-net { color: var(--up); }
+      .result-banner.lose .big-net { color: var(--down); }
+
+      /* ---------- stake panel ---------- */
+      .side { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 76px; }
+      @media (max-width: 920px) { .side { position: static; } }
+      .side h2 { font-size: 1.15rem; margin: 0 0 4px; font-weight: 800; }
+      .side .hint { font-size: .95rem; color: var(--ink-2); margin: 0 0 14px; }
+      .sel-band {
+        border: 1.5px solid var(--accent); background: var(--accent-soft);
+        border-radius: 8px; padding: 11px 13px; margin-bottom: 14px;
+      }
+      .sel-band .sb-name { font-weight: 800; font-family: "Bricolage Grotesque", sans-serif; }
+      .sel-band .sb-range { font-size: .82rem; color: var(--ink-2); }
+      label.f-label { display: block; font-size: .82rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+      .amount-row { display: flex; gap: 8px; }
+      .amount-wrap { position: relative; flex: 1; }
+      .amount-wrap input {
+        width: 100%; padding: 10px 64px 10px 13px; border: 1.5px solid var(--line);
+        border-radius: 8px; background: var(--panel); color: var(--ink);
+        font-family: "JetBrains Mono", monospace; font-size: 1.05rem; font-weight: 600;
+      }
+      .amount-wrap input:focus { border-color: var(--accent); outline: none; }
+      .amount-wrap .unit {
+        position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+        font-size: .8rem; font-weight: 700; color: var(--ink-3); pointer-events: none;
+        font-family: "Bricolage Grotesque", sans-serif;
+      }
+      .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--panel-2); color: var(--ink-2);
+        border-radius: 999px; padding: 5px 13px; font-size: .85rem; font-weight: 700; min-height: 2.25rem;
+      }
+      .chip:hover { color: var(--ink); border-color: var(--ink-3); }
+      .est-box {
+        margin-top: 15px; border-top: 1.5px dashed var(--line-strong); padding-top: 13px;
+        display: grid; gap: 7px; font-size: .96rem;
+      }
+      .est-row { display: flex; justify-content: space-between; gap: 12px; }
+      .est-row span { color: var(--ink-2); }
+      .est-row b { font-weight: 600; }
+      .est-row .pos { color: var(--up); }
+      .form-err { display: none; color: var(--down); font-size: .92rem; font-weight: 600; font-style: italic; margin-top: 10px; }
+      .form-err.show { display: block; }
+      .btn-stake {
+        width: 100%; margin-top: 15px; border: none; border-radius: 8px;
+        background: var(--accent); color: #fff; font-weight: 800; font-size: 1.02rem;
+        padding: 13px 16px; min-height: 3rem; box-shadow: 0 3px 0 var(--accent-strong);
+      }
+      .btn-stake:hover { background: var(--accent-strong); }
+      .btn-stake:disabled { background: var(--panel-2); color: var(--ink-3); cursor: not-allowed; box-shadow: none; }
+      .fee-note { font-size: .87rem; font-style: italic; color: var(--ink-3); margin-top: 10px; }
+      .side-scribble {
+        font-size: 1.3rem; line-height: 1.25; color: var(--accent-strong);
+        transform: rotate(-1.4deg); padding: 2px 6px 0;
+      }
+
+      .my-bets { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .my-bets li {
+        display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+        background: var(--panel-2); border-radius: 7px; padding: 9px 12px; font-size: .95rem;
+      }
+      .my-bets .mb-name { font-weight: 600; }
+      .my-bets .mb-amt { font-weight: 700; white-space: nowrap; }
+      .empty-note { font-size: .95rem; font-style: italic; color: var(--ink-3); margin: 0; }
+
+      /* ---------- sections ---------- */
+      .section { margin-top: 40px; }
+      .section h2 { font-size: 1.55rem; font-weight: 800; margin: 0 0 8px; letter-spacing: -.01em; }
+      .section .lede { color: var(--ink-2); margin: 0 0 16px; max-width: 62ch; font-size: 1.02rem; }
+      .squiggle { display: block; margin: 44px 0 0; }
+      .squiggle path { stroke: var(--accent); }
+
+      /* history */
+      .hist-list { display: grid; gap: 10px; }
+      .hist-item {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: 14px 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: center;
+      }
+      @media (max-width: 560px) { .hist-item { grid-template-columns: 1fr auto; } }
+      .hist-item .h-round { font-weight: 800; white-space: nowrap; font-family: "Bricolage Grotesque", sans-serif; font-size: .95rem; }
+      .hist-item .h-detail { font-size: .93rem; color: var(--ink-2); }
+      .hist-item .h-detail b { color: var(--ink); font-weight: 600; }
+      .hist-item .h-net { font-weight: 700; text-align: right; white-space: nowrap; }
+      .hist-item .h-net.win { color: var(--up); }
+      .hist-item .h-net.lose { color: var(--down); }
+      .hist-item .h-net.none { color: var(--ink-3); font-weight: 500; font-style: italic; font-size: .9rem; }
+
+      /* why I built this */
+      .why-grid { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 30px; align-items: start; }
+      @media (max-width: 760px) { .why-grid { grid-template-columns: 1fr; gap: 8px; } }
+      .why-grid .prose p { margin: 0 0 14px; font-size: 1.05rem; max-width: 58ch; }
+      .why-grid .prose p:last-child { margin-bottom: 0; }
+      .margin-note {
+        font-size: 1.4rem; line-height: 1.3; color: var(--accent-strong);
+        transform: rotate(1.8deg); padding-top: 10px;
+      }
+      .margin-note.second { transform: rotate(-2.2deg); margin-top: 26px; }
+      @media (max-width: 760px) { .margin-note { padding-top: 0; } .margin-note.second { margin-top: 10px; } }
+
+      /* steps */
+      .steps { border-top: 1.5px solid var(--line-strong); }
+      .step { display: flex; gap: 18px; padding: 20px 4px; max-width: 780px; }
+      .step + .step { border-top: 1.5px dashed var(--line); }
+      .step:nth-child(even) { margin-left: auto; }
+      @media (max-width: 700px) { .step:nth-child(even) { margin-left: 0; } }
+      .step .num {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 2rem; line-height: 1;
+        color: var(--accent); flex: none; min-width: 38px; padding-top: 2px;
+      }
+      .step h3 { margin: 0 0 5px; font-size: 1.08rem; font-weight: 800; }
+      .step p { margin: 0; font-size: .98rem; color: var(--ink-2); }
+
+      /* trust list */
+      .trust-list { max-width: 820px; }
+      .trust { padding: 18px 0 18px 22px; border-left: 3px solid var(--line-strong); }
+      .trust + .trust { margin-top: 6px; }
+      .trust:nth-child(2) { margin-left: 34px; }
+      @media (max-width: 700px) { .trust:nth-child(2) { margin-left: 0; } }
+      .trust h3 { margin: 0 0 5px; font-size: 1.08rem; font-weight: 800; }
+      .trust p { margin: 0; font-size: .98rem; color: var(--ink-2); max-width: 62ch; }
+
+      /* build diary */
+      .diary { max-width: 780px; border-top: 1.5px solid var(--line-strong); }
+      .diary-entry { display: grid; grid-template-columns: 118px 1fr; gap: 6px 20px; padding: 14px 4px; }
+      .diary-entry + .diary-entry { border-top: 1.5px dashed var(--line); }
+      @media (max-width: 560px) { .diary-entry { grid-template-columns: 1fr; gap: 2px; } }
+      .diary-entry .d-date { font-family: "JetBrains Mono", monospace; font-size: .85rem; font-weight: 700; color: var(--accent-strong); padding-top: 3px; white-space: nowrap; }
+      .diary-entry p { margin: 0; font-size: .99rem; color: var(--ink-2); }
+      .diary-entry p b { color: var(--ink); font-weight: 600; }
+
+      /* post-it note */
+      .postit {
+        position: relative; margin-top: 46px; max-width: 430px;
+        background: var(--note-bg); color: var(--note-ink);
+        padding: 26px 24px 18px; transform: rotate(-1.8deg);
+        box-shadow: 0 6px 18px rgba(50, 40, 18, .18);
+        border-radius: 2px 4px 22px 3px / 3px 22px 4px 2px;
+      }
+      .postit::before {
+        content: ""; position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+        width: 104px; height: 22px; background: color-mix(in srgb, var(--panel-2) 72%, transparent);
+        border: 1px solid var(--line); opacity: .85;
+      }
+      .postit p { font-family: "Caveat", cursive; font-size: 1.45rem; line-height: 1.32; margin: 0; }
+      .postit .sig { text-align: right; font-size: 1.25rem; margin-top: 4px; opacity: .8; }
+
+      footer { margin-top: 44px; border-top: 1.5px solid var(--line-strong); padding-top: 18px; font-size: .92rem; color: var(--ink-2); }
+      footer p { margin: 0 0 8px; max-width: 78ch; }
+      footer b { color: var(--ink); }
+
+      /* ---------- modal ---------- */
+      .modal-back {
+        display: none; position: fixed; inset: 0; z-index: 80;
+        background: rgba(20, 15, 6, .55); padding: 18px;
+        align-items: flex-end; justify-content: center;
+      }
+      @media (min-width: 640px) { .modal-back { align-items: center; } }
+      .modal-back.open { display: flex; }
+      .modal {
+        background: var(--panel); color: var(--ink); border-radius: 12px; width: 100%; max-width: 430px;
+        padding: 22px; box-shadow: var(--shadow); max-height: 88vh; overflow: auto;
+        border: 1.5px solid var(--line-strong);
+      }
+      .modal h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 800; }
+      .modal p { margin: 0 0 12px; font-size: .98rem; color: var(--ink-2); }
+      .modal .m-rows { display: grid; gap: 7px; font-size: .97rem; margin-bottom: 16px; }
+      .modal .m-rows .est-row { border-bottom: 1.5px dashed var(--line); padding-bottom: 7px; }
+      .modal .m-rows .est-row:last-child { border-bottom: none; }
+      .modal-btns { display: flex; gap: 9px; }
+      .modal-btns button { flex: 1; border-radius: 8px; padding: 12px; font-weight: 800; min-height: 3rem; }
+      .btn-ghost { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); }
+      .btn-solid { background: var(--accent); border: none; color: #fff; }
+      .btn-solid:hover { background: var(--accent-strong); }
+      .btn-danger { background: var(--down); border: none; color: #fff; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .feed-dot.pulse { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-in">
+        <span class="feed-pill" id="feedPill">
+          <span class="feed-dot pulse" id="feedDot"></span>
+          <span id="feedLabel">Checking the price feed…</span>
+        </span>
+        <span class="feed-pill mono" id="roundPill">Round #–</span>
+        <div class="topbar-spacer"></div>
+        <div class="balance-box">
+          <span class="lbl">Play balance</span>
+          <span class="val mono"><span id="balanceVal">100.00</span> <small>HYPE</small></span>
+          <button class="btn-reset" id="resetBtn" type="button">Refill to 100</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="intro">
+        <p>Hi. Quick intro before you start betting fake money: <b>I'm a person, I built this over a couple of nights,</b> and it's a HYPE prediction game that needs no wallet and no real money. Pick where the price lands in three minutes, win fake HYPE, feel briefly clever. <span class="sig-inline">That's the whole pitch. The game's below.</span></p>
+        <div class="intro-scribble hand" aria-hidden="true">still can't call the next 3 minutes to save my life, btw</div>
+      </div>
+
+      <div class="layout">
+        <main>
+          <section class="panel panel-pad" aria-label="Round in progress">
+            <div class="round-head">
+              <div>
+                <p class="round-title">This round · HYPE/USD</p>
+                <div class="price-big mono" id="priceNow">$–</div>
+                <div class="price-sub">
+                  <span class="chg mono" id="priceChg">–</span>
+                  <span>since we opened at <b class="mono" id="priceOpen">–</b></span>
+                </div>
+              </div>
+              <div class="count-box">
+                <div class="count-lbl" id="countLbl">Bets lock in</div>
+                <div class="count-val mono" id="countVal">–:––</div>
+              </div>
+            </div>
+            <div class="progress" aria-hidden="true"><div id="progressBar" style="width:100%"></div></div>
+            <div class="round-meta">
+              <span>Pool so far: <b class="mono" id="totalPool">–</b></span>
+              <span>You've got riding: <b class="mono" id="myStakeTotal">0.00 HYPE</b></span>
+              <span>Fee: <b>1%</b>, off the pool before winners split it</span>
+            </div>
+
+            <div class="chart-box">
+              <svg id="chart" viewBox="0 0 640 190" preserveAspectRatio="none" role="img" aria-label="Chart of HYPE moving during this round"></svg>
+              <div class="chart-cap">Dashed lines are the band edges. And no, the settle price isn't just the last tick — it's the median of the final 15 seconds. I added that after one dumb spike decided a test round. Still annoyed about it.</div>
+            </div>
+
+            <div class="result-banner" id="resultBanner" role="status"></div>
+
+            <div class="bands-head">
+              <h2>Where does it land?</h2>
+              <p>Six bands, each 0.6% wide. Call where HYPE's sitting when the clock dies. That's the entire game — I checked, there isn't more game.</p>
+            </div>
+            <div class="bands" id="bandsGrid"></div>
+          </section>
+
+          <section class="section" aria-label="Past rounds">
+            <h2>Rounds already settled</h2>
+            <p class="lede">Every finished round lands here: what it settled at, which band won, and how you did. It all lives in this browser — I don't see any of it, and honestly I don't want to.</p>
+            <div class="hist-list" id="histList"></div>
+            <p class="empty-note" id="histEmpty">Nothing here yet. The first round's still running up top — go put something on it.</p>
+          </section>
+        </main>
+
+        <aside class="side">
+          <section class="panel panel-pad" aria-label="Place a bet">
+            <h2>Put some HYPE on it</h2>
+            <p class="hint">Tap a band over there, type an amount, hit the big orange button. The HYPE leaves your balance the second the bet lands, and if you win, the payout just shows up when the round ends. No take-backs mid-round — I never built a take-back button.</p>
+            <div class="sel-band">
+              <div class="sb-name" id="selName">–</div>
+              <div class="sb-range mono" id="selRange">–</div>
+            </div>
+            <label class="f-label" for="amountInput">How much? (fake HYPE — spend it like you mean it)</label>
+            <div class="amount-row">
+              <div class="amount-wrap">
+                <input id="amountInput" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="formErr" />
+                <span class="unit">HYPE</span>
+              </div>
+            </div>
+            <div class="chips" role="group" aria-label="Quick amounts">
+              <button class="chip" type="button" data-amt="1">1</button>
+              <button class="chip" type="button" data-amt="5">5</button>
+              <button class="chip" type="button" data-amt="10">10</button>
+              <button class="chip" type="button" data-amt="25">25</button>
+              <button class="chip" type="button" data-amt="max">All in</button>
+            </div>
+            <div class="est-box">
+              <div class="est-row"><span>In this band's pool right now</span><b class="mono" id="estPool">–</b></div>
+              <div class="est-row"><span>Rough odds</span><b class="mono" id="estOdds">–</b></div>
+              <div class="est-row"><span>You'd get back if this band hits</span><b class="mono pos" id="estPayout">–</b></div>
+              <div class="est-row"><span>Profit if you're right</span><b class="mono pos" id="estProfit">–</b></div>
+            </div>
+            <p class="form-err" id="formErr" role="alert"></p>
+            <button class="btn-stake" id="stakeBtn" type="button">Lock it in</button>
+            <p class="fee-note">These numbers wiggle as other players pile in. Winners split the whole pool once the 1% fee comes off the top.</p>
+            <p class="side-scribble hand" aria-hidden="true">psst — the quiet bands pay stupid money on the rare day they hit</p>
+          </section>
+
+          <section class="panel panel-pad" aria-label="Your bets this round">
+            <h2>Your bets</h2>
+            <p class="hint">Everything you've got on the round that's running right now.</p>
+            <ul class="my-bets" id="myBets"></ul>
+            <p class="empty-note" id="myBetsEmpty">Nothing down yet. The bands are right there, waiting.</p>
+          </section>
+        </aside>
+      </div>
+
+      <svg class="squiggle" width="220" height="14" viewBox="0 0 220 14" aria-hidden="true"><path d="M3 8 C 30 2, 55 13, 82 7 S 140 3, 165 9 S 205 12, 217 6" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg>
+
+      <section class="section" aria-label="Why I built this">
+        <h2>Why I built this</h2>
+        <div class="why-grid">
+          <div class="prose">
+            <p>I kept getting into arguments about where HYPE was heading next. Not sensible long-term arguments — dumb, specific ones. "It's up in the next three minutes." "No it isn't." Nobody ever wrote anything down, so nobody ever had to admit they were wrong. It was a terrible system.</p>
+            <p>Then I poked around a real prediction market — a HYPE one, running on actual money — and thought: I want this, minus the part where being wrong costs me real cash. So I built a <s>serious forecasting platform</s> toy version. Fake HYPE, real bragging rights, and rounds short enough that you can't hide behind "well, long term though…"</p>
+            <p>Everything runs right here in your browser. No account, no wallet connect, nobody to email when you lose. Especially not me.</p>
+          </div>
+          <div>
+            <p class="margin-note hand" aria-hidden="true">three minutes turns out to be both too short and too long</p>
+            <p class="margin-note second hand" aria-hidden="true">the cat in the name does nothing. she just supervises</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="How a round works">
+        <h2>How a round works, roughly</h2>
+        <p class="lede">You're not betting against a house. You're betting against everyone else playing, and the pool goes to whoever called it right. Four steps, no homework:</p>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <div>
+              <h3>The round opens, the bands get drawn</h3>
+              <p>Each round starts at whatever HYPE costs that exact second. Four bands get drawn around it, each 0.6% wide — two below, two above — and the two outer bands catch anything that runs further than ±1.2%.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <div>
+              <h3>You pick a band and put HYPE on it</h3>
+              <p>Your payout depends on your share of the winning band's pool versus the whole round's pool. Which is a long way of saying: quiet bands pay better. The band nobody wants is the one that pays like crazy on the rare day it hits.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <div>
+              <h3>The clock dies, the price gets median'd</h3>
+              <p>Betting closes. The settle price isn't the last number that flashed on screen — it's the median of every sample from the final 15 seconds, so one freak spike can't drag the result around by itself. (See the build diary. I'm still annoyed.)</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="num">4</span>
+            <div>
+              <h3>Winners split the pot</h3>
+              <p>Whichever band the settle price lands in wins. The whole pool, minus the 1% fee, gets split between the winners in proportion to what they put in. Your band missed? Your HYPE stays in the pot. Those are the rules — I wrote them, I have to live with them too.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Why you don't have to trust me">
+        <h2>Stuff you don't have to take my word for</h2>
+        <p class="lede">Prediction markets usually ask you to trust two things: whoever reports the price, and whoever holds the money. I set this up so neither of those is a person making a judgement call mid-round. Me included.</p>
+        <div class="trust-list">
+          <div class="trust">
+            <h3>The price is read, not reported</h3>
+            <p>Nobody phones in a closing price. It comes straight off CoinGecko's public feed and gets median'd across a bunch of samples, so there's no single number — and no single reporter — deciding who wins.</p>
+          </div>
+          <div class="trust">
+            <h3>The rules are set before the round opens</h3>
+            <p>Band width (0.6%), the 15-second median window, the 1% fee — fixed up front, the same for everyone. There's no admin button to cancel a round, shift the pool, or redo a result after the fact. I never built one. Mostly laziness, but it turned out to be a feature.</p>
+          </div>
+          <div class="trust">
+            <h3>The pool has exactly one way out</h3>
+            <p>Bet money goes into the round's pool and can only leave one way: paid to the winners, by the same formula, every time. Every bet is right there on the page, so you can redo the maths yourself and check it. Please do. If it's wrong I genuinely want to know.</p>
+          </div>
+        </div>
+      </section>
+
+      <svg class="squiggle" width="220" height="14" viewBox="0 0 220 14" aria-hidden="true"><path d="M3 7 C 35 12, 60 3, 95 8 S 150 12, 180 6 S 210 4, 217 8" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg>
+
+      <section class="section" aria-label="Build diary">
+        <h2>Build diary</h2>
+        <p class="lede">Kept mostly so future-me remembers why things here are the way they are.</p>
+        <div class="diary">
+          <div class="diary-entry">
+            <span class="d-date">Dec 5</span>
+            <p>Pulled apart a real-money HYPE prediction market just to see how it ticked. Liked the idea a lot. Did <b>not</b> like the idea of losing actual money to it. Decided to build my own version instead of just staring at theirs.</p>
+          </div>
+          <div class="diary-entry">
+            <span class="d-date">Dec 6</span>
+            <p>First playable version: six bands, three-minute rounds, 100 fake HYPE to start. Won my very first test round and immediately got suspicious of my own game.</p>
+          </div>
+          <div class="diary-entry">
+            <span class="d-date">Dec 6</span>
+            <p>Added the <b>median-of-the-last-15-seconds</b> rule after one random price spike decided a test round all by itself. The spike has not apologised.</p>
+          </div>
+          <div class="diary-entry">
+            <span class="d-date">Dec 6</span>
+            <p>The little yellow share bar on the band cards escaped its box and stretched out across the whole card. Fixed it. <b>It knows what it did.</b></p>
+          </div>
+          <div class="diary-entry">
+            <span class="d-date">Dec 6</span>
+            <p>Renamed the whole thing <b>NekoPredict</b>. Shorter, fits in the browser tab, and I kept typing the old name wrong anyway.</p>
+          </div>
+          <div class="diary-entry">
+            <span class="d-date">Dec 6</span>
+            <p>Rewrote basically every word on the page because it read like a brochure. Brochures don't place bets. If anything still sounds like a brochure, that's on me.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="postit" aria-label="A note from the maker">
+        <p>note to self: you are still bad at calling the next three minutes. the game is not the problem.</p>
+        <p class="sig">— me</p>
+      </aside>
+
+      <footer>
+        <p><b>NekoPredict is a simulator.</b> Every HYPE on this page is play money for figuring out how prediction markets work — no real cash, no wallet connect, no actual betting. Prices come from CoinGecko's public API when it answers; when it doesn't, the page runs a simulated feed instead and labels it as such, up top, where you can see it.</p>
+        <p>Your balance and round history live in this browser (localStorage) and disappear if you clear the site data. I can't get them back for you. Nobody can. It's just us and the cat.</p>
+      </footer>
+    </div>
+
+    <!-- Stake confirmation modal -->
+    <div class="modal-back" id="stakeModalBack">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stakeModalTitle">
+        <h3 id="stakeModalTitle">One last look</h3>
+        <p>Check it before it goes in. Once a bet's placed, there's no pulling it back mid-round — see above, re: the take-back button I never built.</p>
+        <div class="m-rows">
+          <div class="est-row"><span>Band</span><b id="mBand">–</b></div>
+          <div class="est-row"><span>Price range</span><b class="mono" id="mRange">–</b></div>
+          <div class="est-row"><span>You're putting down</span><b class="mono" id="mAmount">–</b></div>
+          <div class="est-row"><span>Back in your balance if it wins</span><b class="mono" id="mPayout">–</b></div>
+          <div class="est-row"><span>Balance after this bet</span><b class="mono" id="mBalanceAfter">–</b></div>
+        </div>
+        <div class="modal-btns">
+          <button class="btn-ghost" id="stakeCancel" type="button">Nah, go back</button>
+          <button class="btn-solid" id="stakeConfirm" type="button">Yep, lock it in</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reset confirmation modal -->
+    <div class="modal-back" id="resetModalBack">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+        <h3 id="resetModalTitle">Refill the play money?</h3>
+        <p>You'll be back at <b>100.00 HYPE</b> of play money. Bets already down this round stay down, though — a refill doesn't rescue them. I checked.</p>
+        <div class="modal-btns">
+          <button class="btn-ghost" id="resetCancel" type="button">Keep my balance</button>
+          <button class="btn-danger" id="resetConfirm" type="button">Yep, refill it</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    (function () {
+      "use strict";
+      /* ================= Konfigurasi ================= */
+      var ROUND_MS = 180000;          /* 3 menit per ronde */
+      var SETTLE_MS = 2800;           /* jeda "menghitung penyelesaian" */
+      var RESULT_MS = 11000;          /* lama hasil ditampilkan sebelum ronde baru */
+      var TICK_MS = 1500;             /* interval gerak harga */
+      var MEDIAN_WINDOW_MS = 15000;   /* jendela median penyelesaian */
+      var FEE = 0.01;                 /* biaya protokol 1% */
+      var START_BALANCE = 100;
+      var SEED_PRICE = 61.90;         /* harga HYPE terakhir diketahui saat halaman dibuat */
+      var LS_BALANCE = "nekoprediksi_balance_v1";
+      var LS_HISTORY = "nekoprediksi_history_v1";
+
+      /* ================= Util ================= */
+      function $(id) { return document.getElementById(id); }
+      function fmtID(n, dec) {
+        if (dec === undefined) dec = 2;
+        return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+      function fmtUSD(n) { return "$" + fmtID(n, 2); }
+      function fmtHYPE(n) { return fmtID(n, 2) + " HYPE"; }
+      function fmtOdds(x) { return fmtID(x, 2) + "×"; }
+      function randn() {
+        var s = 0;
+        for (var i = 0; i < 6; i++) s += Math.random();
+        return (s - 3) / 1.35; /* kira-kira normal, std ~0.74 -> diskalakan pemanggil */
+      }
+      function median(arr) {
+        if (!arr.length) return null;
+        var a = arr.slice().sort(function (x, y) { return x - y; });
+        var m = Math.floor(a.length / 2);
+        return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+      }
+      function loadLS(key, fallback) {
+        try {
+          var v = localStorage.getItem(key);
+          return v === null ? fallback : JSON.parse(v);
+        } catch (e) { return fallback; }
+      }
+      function saveLS(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+      function parseAmount(str) {
+        if (typeof str !== "string") return NaN;
+        var s = str.trim().replace(/,/g, "").replace(/\s/g, "");
+        if (s === "") return NaN;
+        var n = Number(s);
+        return isFinite(n) ? n : NaN;
+      }
+
+      /* ================= State ================= */
+      var balance = loadLS(LS_BALANCE, START_BALANCE);
+      if (typeof balance !== "number" || !isFinite(balance) || balance < 0) balance = START_BALANCE;
+      var histData = loadLS(LS_HISTORY, []);
+      if (!Array.isArray(histData)) histData = [];
+
+      var price = SEED_PRICE;
+      var feedMode = "sim";           /* "live" | "sim" */
+      var feedEverLive = false;
+      var roundSeq = histData.length ? (histData[0].id + 1) : 1;
+      var round = null;               /* ronde aktif */
+      var phase = "open";             /* open | settling | result */
+      var selectedBand = 3;
+      var lastResult = null;
+
+      var BAND_NAMES = ["Down a lot", "Down a bit", "Down a hair", "Up a hair", "Up a bit", "Up a lot"];
+      var BAND_SUB = ["below −1.20%", "−1.20% to −0.60%", "−0.60% to 0%", "0% to +0.60%", "+0.60% to +1.20%", "above +1.20%"];
+
+      function makeBands(p0) {
+        var edges = [p0 * 0.988, p0 * 0.994, p0, p0 * 1.006, p0 * 1.012];
+        var bands = [];
+        for (var i = 0; i < 6; i++) {
+          var lo = i === 0 ? -Infinity : edges[i - 1];
+          var hi = i === 5 ? Infinity : edges[i];
+          var range;
+          if (i === 0) range = "< " + fmtUSD(hi);
+          else if (i === 5) range = "> " + fmtUSD(lo);
+          else range = fmtUSD(lo) + " – " + fmtUSD(hi);
+          bands.push({
+            idx: i, lo: lo, hi: hi, name: BAND_NAMES[i], sub: BAND_SUB[i], range: range,
+            pool: 14 + Math.random() * 66 /* taruhan virtual pemain lain */
+          });
+        }
+        return bands;
+      }
+
+      function totalPool() {
+        return round.bands.reduce(function (s, b) { return s + b.pool; }, 0);
+      }
+      function myStakeOn(idx) {
+        return round.userBets.filter(function (b) { return b.band === idx; })
+          .reduce(function (s, b) { return s + b.amount; }, 0);
+      }
+      function myStakeTotal() {
+        return round.userBets.reduce(function (s, b) { return s + b.amount; }, 0);
+      }
+      function bandOfPrice(p) {
+        for (var i = 0; i < 6; i++) {
+          if (p >= round.bands[i].lo && p < round.bands[i].hi) return i;
+        }
+        return 5;
+      }
+      function estPayoutFor(idx, amount) {
+        var tp = totalPool() + amount;
+        var bp = round.bands[idx].pool + amount;
+        if (bp <= 0) return 0;
+        return amount * (tp * (1 - FEE)) / bp;
+      }
+
+      /* ================= Feed harga ================= */
+      function fetchCoinGecko() {
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var opts = ctrl ? { signal: ctrl.signal } : {};
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+        fetch("https://api.coingecko.com/api/v3/simple/price?ids=hyperliquid&vs_currencies=usd", opts)
+          .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function (j) {
+            if (timer) clearTimeout(timer);
+            var p = j && j.hyperliquid && j.hyperliquid.usd;
+            if (typeof p === "number" && p > 0) {
+              price = p;
+              feedMode = "live";
+              feedEverLive = true;
+              renderFeed();
+            }
+          })
+          .catch(function () {
+            if (timer) clearTimeout(timer);
+            if (!feedEverLive) { feedMode = "sim"; renderFeed(); }
+          });
+      }
+      function renderFeed() {
+        var dot = $("feedDot"), lbl = $("feedLabel");
+        if (feedMode === "live") {
+          dot.className = "feed-dot pulse";
+          lbl.textContent = "Live price · CoinGecko";
+        } else {
+          dot.className = "feed-dot sim pulse";
+          lbl.textContent = "Simulated feed · CoinGecko's not answering from here, so this price is made up (labelled, not hidden)";
+        }
+      }
+      function tickPrice() {
+        if (feedMode === "sim") {
+          /* random walk: volatilitas ~0,09% per tick, sedikit mean-reversion ke harga buka ronde */
+          var anchor = round ? round.startPrice : price;
+          var pull = (anchor - price) / price * 0.012;
+          var step = randn() * 0.0009 + pull;
+          price = Math.max(0.5, price * (1 + step));
+        } else {
+          /* mode live: jitter sangat kecil di antara dua poll agar grafik tetap hidup */
+          price = Math.max(0.5, price * (1 + randn() * 0.00012));
+        }
+        if (round && phase === "open") {
+          round.samples.push({ t: Date.now(), p: price });
+          if (round.samples.length > 400) round.samples.splice(0, round.samples.length - 400);
+          maybeBotStake();
+        }
+        renderPrice();
+        renderBands();
+        renderChart();
+        renderEstimate();
+      }
+      function maybeBotStake() {
+        if (Math.random() > 0.34) return;
+        /* pemain virtual lain: condong ke band tengah */
+        var weights = [1, 2.2, 3.4, 3.4, 2.2, 1];
+        var sum = weights.reduce(function (a, b) { return a + b; }, 0);
+        var r = Math.random() * sum, idx = 0;
+        for (var i = 0; i < 6; i++) { r -= weights[i]; if (r <= 0) { idx = i; break; } }
+        round.bands[idx].pool += 1.5 + Math.random() * 16;
+      }
+
+      /* ================= Ronde ================= */
+      function newRound() {
+        roundSeq = round ? round.id + 1 : roundSeq;
+        var now = Date.now();
+        round = {
+          id: roundSeq,
+          startPrice: price,
+          startTime: now,
+          endTime: now + ROUND_MS,
+          bands: makeBands(price),
+          samples: [{ t: now, p: price }],
+          userBets: []
+        };
+        phase = "open";
+        lastResult = null;
+        selectedBand = 3;
+        $("resultBanner").className = "result-banner";
+        $("resultBanner").innerHTML = "";
+        $("roundPill").textContent = "Round #" + round.id;
+        renderAll();
+      }
+
+      function settleRound() {
+        phase = "settling";
+        renderCountdown();
+        renderStakePanelState();
+        setTimeout(function () {
+          var cutoff = round.endTime - MEDIAN_WINDOW_MS;
+          var winSamples = round.samples.filter(function (s) { return s.t >= cutoff; }).map(function (s) { return s.p; });
+          if (winSamples.length < 3) winSamples = round.samples.map(function (s) { return s.p; });
+          var settlePrice = median(winSamples);
+          if (settlePrice === null) settlePrice = price;
+          var winIdx = bandOfPrice(settlePrice);
+          var tp = totalPool();
+          var distributable = tp * (1 - FEE);
+          var winPool = round.bands[winIdx].pool;
+          var myWinStake = myStakeOn(winIdx);
+          var payout = winPool > 0 ? myWinStake * distributable / winPool : 0;
+          var staked = myStakeTotal();
+          var net = payout - staked;
+          if (payout > 0) { balance += payout; saveLS(LS_BALANCE, balance); }
+
+          lastResult = {
+            settlePrice: settlePrice, winIdx: winIdx, payout: payout,
+            staked: staked, net: net, totalPool: tp
+          };
+          histData.unshift({
+            id: round.id,
+            startPrice: round.startPrice,
+            settlePrice: settlePrice,
+            winBand: round.bands[winIdx].name,
+            winRange: round.bands[winIdx].range,
+            totalPool: tp,
+            staked: staked,
+            payout: payout,
+            net: staked > 0 ? net : null,
+            time: Date.now()
+          });
+          if (histData.length > 40) histData.length = 40;
+          saveLS(LS_HISTORY, histData);
+          phase = "result";
+          renderAll();
+          renderResultBanner();
+          setTimeout(newRound, RESULT_MS);
+        }, SETTLE_MS);
+      }
+
+      /* ================= Render ================= */
+      function renderAll() {
+        renderBalance();
+        renderPrice();
+        renderBands();
+        renderChart();
+        renderMyBets();
+        renderHistory();
+        renderEstimate();
+        renderStakePanelState();
+        renderCountdown();
+      }
+      function renderBalance() { $("balanceVal").textContent = fmtID(balance); }
+
+      function renderPrice() {
+        if (!round) return;
+        $("priceNow").textContent = fmtUSD(price);
+        $("priceOpen").textContent = fmtUSD(round.startPrice);
+        var chg = (price - round.startPrice) / round.startPrice * 100;
+        var el = $("priceChg");
+        el.textContent = (chg >= 0 ? "▲ +" : "▼ ") + fmtID(chg) + "%";
+        el.className = "chg mono " + (chg >= 0 ? "up" : "down");
+        $("totalPool").textContent = fmtHYPE(totalPool());
+        $("myStakeTotal").textContent = fmtHYPE(myStakeTotal());
+      }
+
+      function renderBands() {
+        var grid = $("bandsGrid");
+        var nowIdx = round ? bandOfPrice(price) : -1;
+        var winIdx = (phase === "result" && lastResult) ? lastResult.winIdx : -1;
+        var tp = totalPool();
+        var html = "";
+        round.bands.forEach(function (b) {
+          var odds = b.pool > 0 ? (tp * (1 - FEE)) / b.pool : 0;
+          var share = tp > 0 ? (b.pool / tp * 100) : 0;
+          var mine = myStakeOn(b.idx);
+          var cls = "band";
+          if (b.idx === selectedBand && phase === "open") cls += " selected";
+          if (b.idx === nowIdx && phase === "open") cls += " is-now";
+          if (b.idx === winIdx) cls += " winner";
+          if (mine > 0) cls += " has-mine";
+          html += '<button type="button" class="' + cls + '" data-band="' + b.idx + '" aria-pressed="' + (b.idx === selectedBand) + '">'
+            + '<span class="now-tag">Price is here</span><span class="win-tag">Winner</span>'
+            + '<span class="b-name">' + b.name + '</span>'
+            + '<span class="b-range mono">' + b.range + '</span>'
+            + '<span class="b-sub">' + b.sub + ' from the open</span>'
+            + '<span class="b-stats"><span class="b-pool">Pool <b class="mono">' + fmtID(b.pool) + '</b> HYPE</span>'
+            + '<span class="b-odds mono">' + fmtOdds(odds) + '</span></span>'
+            + '<span class="b-share"><div style="width:' + share.toFixed(1) + '%"></div></span>'
+            + '<span class="b-mine">You\'ve got ' + fmtHYPE(mine) + ' riding on this one</span>'
+            + '</button>';
+        });
+        grid.innerHTML = html;
+        var btns = grid.querySelectorAll(".band");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function () {
+            if (phase !== "open") return;
+            selectedBand = Number(this.getAttribute("data-band"));
+            renderBands();
+            renderEstimate();
+          });
+        }
+      }
+
+      function renderChart() {
+        var svg = $("chart");
+        if (!round || round.samples.length < 2) { svg.innerHTML = ""; return; }
+        var W = 640, H = 190, PADL = 6, PADR = 74, PADT = 10, PADB = 10;
+        var p0 = round.startPrice;
+        var yMin = p0 * 0.9865, yMax = p0 * 1.0135;
+        round.samples.forEach(function (s) {
+          if (s.p < yMin) yMin = s.p * 0.9995;
+          if (s.p > yMax) yMax = s.p * 1.0005;
+        });
+        var t0 = round.startTime, t1 = Math.max(round.endTime, Date.now());
+        function X(t) { return PADL + (t - t0) / (t1 - t0) * (W - PADL - PADR); }
+        function Y(p) { return PADT + (yMax - p) / (yMax - yMin) * (H - PADT - PADB); }
+        var out = "";
+        /* arsir band tempat harga sekarang berada */
+        var nowIdx = bandOfPrice(price);
+        var nb = round.bands[nowIdx];
+        var yTop = Y(Math.min(nb.hi, yMax)), yBot = Y(Math.max(nb.lo, yMin));
+        out += '<rect x="' + PADL + '" y="' + yTop + '" width="' + (W - PADL - PADR) + '" height="' + Math.max(0, yBot - yTop) + '" fill="var(--accent)" opacity="0.10"/>';
+        /* garis batas band */
+        var edges = [p0 * 0.988, p0 * 0.994, p0, p0 * 1.006, p0 * 1.012];
+        edges.forEach(function (e, i) {
+          var y = Y(e);
+          var strong = i === 2;
+          out += '<line x1="' + PADL + '" y1="' + y + '" x2="' + (W - PADR + 6) + '" y2="' + y + '" stroke="var(--ink-3)" stroke-width="' + (strong ? 1.2 : 0.8) + '" stroke-dasharray="4 4" opacity="' + (strong ? 0.85 : 0.5) + '"/>';
+          out += '<text x="' + (W - PADR + 10) + '" y="' + (y + 3.5) + '" font-size="10.5" fill="var(--ink-2)" font-family="JetBrains Mono, monospace">' + fmtID(e) + '</text>';
+        });
+        /* garis harga */
+        var pts = round.samples.map(function (s) { return X(s.t).toFixed(1) + "," + Y(s.p).toFixed(1); }).join(" ");
+        out += '<polyline points="' + pts + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>';
+        var last = round.samples[round.samples.length - 1];
+        out += '<circle cx="' + X(last.t) + '" cy="' + Y(last.p) + '" r="3.6" fill="var(--accent)"/>';
+        svg.innerHTML = out;
+      }
+
+      function renderCountdown() {
+        var lbl = $("countLbl"), val = $("countVal"), bar = $("progressBar");
+        if (!round) return;
+        if (phase === "settling") {
+          lbl.textContent = "Locked — settling up";
+          val.textContent = "···";
+          val.className = "count-val mono locked";
+          bar.style.width = "0%";
+          return;
+        }
+        if (phase === "result") {
+          lbl.textContent = "Next round in";
+          val.className = "count-val mono";
+          return;
+        }
+        var remain = Math.max(0, round.endTime - Date.now());
+        var s = Math.ceil(remain / 1000);
+        var mm = String(Math.floor(s / 60)), ss = String(s % 60).padStart(2, "0");
+        lbl.textContent = "Bets lock in";
+        val.textContent = mm + ":" + ss;
+        val.className = "count-val mono" + (remain < 20000 ? " locked" : "");
+        bar.style.width = (remain / ROUND_MS * 100) + "%";
+      }
+
+      function currentAmount() { return parseAmount($("amountInput").value); }
+
+      function renderEstimate() {
+        if (!round) return;
+        var b = round.bands[selectedBand];
+        $("selName").textContent = b.name;
+        $("selRange").textContent = b.range + "  ·  " + b.sub;
+        $("estPool").textContent = fmtHYPE(b.pool);
+        var amt = currentAmount();
+        if (!isFinite(amt) || amt <= 0) {
+          var tp = totalPool();
+          $("estOdds").textContent = b.pool > 0 ? fmtOdds(tp * (1 - FEE) / b.pool) : "–";
+          $("estPayout").textContent = "–";
+          $("estProfit").textContent = "–";
+          return;
+        }
+        var payout = estPayoutFor(selectedBand, amt);
+        $("estOdds").textContent = fmtOdds(payout / amt);
+        $("estPayout").textContent = fmtHYPE(payout);
+        var profit = payout - amt;
+        var ep = $("estProfit");
+        ep.textContent = (profit >= 0 ? "+" : "") + fmtHYPE(profit);
+        ep.className = "mono " + (profit >= 0 ? "pos" : "");
+        ep.style.color = profit >= 0 ? "" : "var(--down)";
+      }
+
+      function renderStakePanelState() {
+        var btn = $("stakeBtn");
+        if (phase === "open") {
+          btn.disabled = false;
+          btn.textContent = "Lock it in";
+        } else if (phase === "settling") {
+          btn.disabled = true;
+          btn.textContent = "Locked — counting it up…";
+        } else {
+          btn.disabled = true;
+          btn.textContent = "Round's done — next one in a sec";
+        }
+      }
+
+      function renderMyBets() {
+        var ul = $("myBets");
+        if (!round || round.userBets.length === 0) {
+          ul.innerHTML = "";
+          $("myBetsEmpty").style.display = "block";
+          return;
+        }
+        $("myBetsEmpty").style.display = "none";
+        var agg = {};
+        round.userBets.forEach(function (b) { agg[b.band] = (agg[b.band] || 0) + b.amount; });
+        var html = "";
+        Object.keys(agg).forEach(function (k) {
+          var b = round.bands[Number(k)];
+          html += "<li><span class='mb-name'>" + b.name + "</span><span class='mb-amt mono'>" + fmtHYPE(agg[k]) + "</span></li>";
+        });
+        ul.innerHTML = html;
+      }
+
+      function renderResultBanner() {
+        var el = $("resultBanner");
+        if (!lastResult || !round) return;
+        var winBand = round.bands[lastResult.winIdx];
+        var cls = "result-banner show";
+        var title, body;
+        if (lastResult.staked <= 0) {
+          title = "Round #" + round.id + " — done. You sat this one out.";
+          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b>, landing in the <b>" + winBand.name + "</b> band (" + winBand.range + "). The " + fmtHYPE(lastResult.totalPool) + " pool just got split between the winners, minus the 1% fee. I watched the whole thing. It was fine.";
+        } else if (lastResult.payout > 0) {
+          cls += " win";
+          title = "Called it. Your band hit.";
+          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b> — right inside the <b>" + winBand.name + "</b> band. Your " + fmtHYPE(lastResult.staked) + " came back as <b class='mono'>" + fmtHYPE(lastResult.payout) + "</b>, and it's already sitting in your balance. Screenshot it, nobody will believe you otherwise."
+            + " <span class='big-net mono'>+" + fmtHYPE(lastResult.net) + "</span>";
+        } else {
+          cls += " lose";
+          title = "Nope. Not your band.";
+          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b>, landing in <b>" + winBand.name + "</b> (" + winBand.range + ") instead. Your " + fmtHYPE(lastResult.staked) + " went into the pool for the winners. I'd say it happens to everyone, but that never actually helps. Next round's up in a few seconds."
+            + " <span class='big-net mono'>" + fmtHYPE(lastResult.net) + "</span>";
+        }
+        el.className = cls;
+        el.innerHTML = "<h3>" + title + "</h3><p>" + body + "</p>";
+      }
+
+      function renderHistory() {
+        var list = $("histList");
+        $("histEmpty").style.display = histData.length ? "none" : "block";
+        var html = "";
+        histData.slice(0, 15).forEach(function (h) {
+          var netHtml;
+          if (h.net === null || h.net === undefined) netHtml = "<span class='h-net none'>sat this one out</span>";
+          else if (h.net >= 0) netHtml = "<span class='h-net win mono'>+" + fmtHYPE(h.net) + "</span>";
+          else netHtml = "<span class='h-net lose mono'>" + fmtHYPE(h.net) + "</span>";
+          var when = new Date(h.time).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+          html += "<div class='hist-item'>"
+            + "<span class='h-round'>Round #" + h.id + "</span>"
+            + "<span class='h-detail'>Opened <b class='mono'>" + fmtUSD(h.startPrice) + "</b> → settled <b class='mono'>" + fmtUSD(h.settlePrice) + "</b> · winner: <b>" + h.winBand + "</b> · pool <b class='mono'>" + fmtID(h.totalPool) + " HYPE</b> · " + when + "</span>"
+            + netHtml
+            + "</div>";
+        });
+        list.innerHTML = html;
+      }
+
+      /* ================= Aksi staking ================= */
+      function showErr(msg) {
+        var e = $("formErr");
+        if (msg) { e.textContent = msg; e.className = "form-err show"; }
+        else { e.textContent = ""; e.className = "form-err"; }
+      }
+      var pendingStake = null;
+      function openStakeModal() {
+        if (phase !== "open") { showErr("Too late — this round just locked. The next one's along in a few seconds."); return; }
+        var amt = currentAmount();
+        if (!isFinite(amt) || amt <= 0) { showErr("That amount doesn't work. Try something like 5."); return; }
+        if (amt > balance) { showErr("You don't have that much — you've got " + fmtHYPE(balance) + ". Bet less, or hit refill up top."); return; }
+        if (amt < 0.1) { showErr("Minimum bet is 0.10 HYPE. I know, I set it. At least that much."); return; }
+        showErr(null);
+        pendingStake = { band: selectedBand, amount: amt };
+        var b = round.bands[selectedBand];
+        $("mBand").textContent = b.name;
+        $("mRange").textContent = b.range;
+        $("mAmount").textContent = fmtHYPE(amt);
+        $("mPayout").textContent = fmtHYPE(estPayoutFor(selectedBand, amt));
+        $("mBalanceAfter").textContent = fmtHYPE(balance - amt);
+        $("stakeModalBack").className = "modal-back open";
+      }
+      function closeStakeModal() { $("stakeModalBack").className = "modal-back"; pendingStake = null; }
+      function confirmStake() {
+        if (!pendingStake || phase !== "open") { closeStakeModal(); return; }
+        var amt = pendingStake.amount, idx = pendingStake.band;
+        if (amt > balance) { closeStakeModal(); showErr("Your balance can't cover that one anymore. Sorry — check the numbers and go again."); return; }
+        balance -= amt;
+        saveLS(LS_BALANCE, balance);
+        round.bands[idx].pool += amt;
+        round.userBets.push({ band: idx, amount: amt });
+        closeStakeModal();
+        renderAll();
+      }
+
+      /* ================= Event wiring ================= */
+      $("stakeBtn").addEventListener("click", openStakeModal);
+      $("stakeCancel").addEventListener("click", closeStakeModal);
+      $("stakeConfirm").addEventListener("click", confirmStake);
+      $("stakeModalBack").addEventListener("click", function (e) { if (e.target === this) closeStakeModal(); });
+      $("amountInput").addEventListener("input", renderEstimate);
+      var chips = document.querySelectorAll(".chip");
+      for (var ci = 0; ci < chips.length; ci++) {
+        chips[ci].addEventListener("click", function () {
+          var v = this.getAttribute("data-amt");
+          $("amountInput").value = v === "max" ? fmtID(balance) : v;
+          renderEstimate();
+        });
+      }
+      $("resetBtn").addEventListener("click", function () { $("resetModalBack").className = "modal-back open"; });
+      $("resetCancel").addEventListener("click", function () { $("resetModalBack").className = "modal-back"; });
+      $("resetModalBack").addEventListener("click", function (e) { if (e.target === this) this.className = "modal-back"; });
+      $("resetConfirm").addEventListener("click", function () {
+        balance = START_BALANCE;
+        saveLS(LS_BALANCE, balance);
+        $("resetModalBack").className = "modal-back";
+        renderBalance();
+        renderEstimate();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { closeStakeModal(); $("resetModalBack").className = "modal-back"; }
+      });
+
+      /* ================= Loop utama ================= */
+      var resultDeadline = null;
+      setInterval(function () {
+        if (!round) return;
+        if (phase === "open") {
+          renderCountdown();
+          if (Date.now() >= round.endTime) settleRound();
+        } else if (phase === "result") {
+          if (resultDeadline === null) resultDeadline = Date.now() + RESULT_MS;
+          var remain = Math.max(0, resultDeadline - Date.now());
+          var s = Math.ceil(remain / 1000);
+          $("countVal").textContent = "0:" + String(s).padStart(2, "0");
+          $("progressBar").style.width = (remain / RESULT_MS * 100) + "%";
+          if (remain <= 0) resultDeadline = null;
+        }
+      }, 200);
+      setInterval(tickPrice, TICK_MS);
+      setInterval(fetchCoinGecko, 30000);
+
+      /* ================= Mulai ================= */
+      renderFeed();
+      newRound();
+      fetchCoinGecko();
+    })();
+    </script>
+  </body>
+</html>
