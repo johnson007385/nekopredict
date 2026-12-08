@@ -90,6 +90,12 @@
       .brand-name { font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(3rem,9vw,6.5rem); line-height:.92; font-weight:800; letter-spacing:-.04em; margin:.08em 0; }
       .brand-tag { font-size:clamp(1.15rem,2.6vw,1.55rem); color:var(--ink-2); margin:0; }
       @media(max-width:640px){.brand-hero{align-items:flex-start}.brand-hero img{width:112px}}
+      .ca-box { margin-top:16px; max-width:680px; border:1.5px solid rgba(255,255,255,.65); border-radius:12px; padding:12px 14px; background:rgba(0,0,60,.28); }
+      .ca-label { font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; opacity:.82; }
+      .ca-row { display:flex; align-items:center; gap:10px; margin-top:6px; }
+      .ca-value { flex:1; min-width:0; overflow-wrap:anywhere; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.95rem; }
+      .ca-copy { flex:none; border:1px solid rgba(255,255,255,.75); border-radius:999px; padding:7px 13px; background:transparent; color:inherit; font-weight:800; cursor:pointer; }
+      .ca-copy:disabled { opacity:.45; cursor:not-allowed; }
 
       /* ---------- top utility bar ---------- */
       .topbar {
@@ -443,6 +449,13 @@
           <div class="brand-kicker">Six bands · Sixty seconds · One call</div>
           <div class="brand-name">1MINUTE</div>
           <p class="brand-tag">Call where HYPE lands in the next minute.</p>
+          <div class="ca-box" aria-label="1MINUTE contract address">
+            <div class="ca-label">Contract Address (CA)</div>
+            <div class="ca-row">
+              <span class="ca-value" id="tokenCa">TBA — coming soon</span>
+              <button class="ca-copy" id="copyCaBtn" type="button" disabled>Copy</button>
+            </div>
+          </div>
         </div>
       </section>
       <div class="intro">
