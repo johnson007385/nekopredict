@@ -99,6 +99,8 @@
         background: var(--panel); border: 1px solid var(--line);
         padding: 6px 11px; border-radius: 999px; min-height: 2.25rem;
       }
+      a.feed-pill { text-decoration: none; }
+      a.feed-pill:hover { color: var(--ink); border-color: var(--ink-3); }
       .feed-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); flex: none; }
       .feed-dot.sim { background: var(--gold); }
       .feed-dot.pulse { animation: pulse 1.6s ease-in-out infinite; }
@@ -413,6 +415,8 @@
           <span id="feedLabel">Checking the price feed…</span>
         </span>
         <span class="feed-pill mono" id="roundPill">Round #–</span>
+        <a class="feed-pill" href="https://github.com/johnson007385/nekopredict/blob/main/docs/WHITEPAPER.md" target="_blank" rel="noopener">White Paper</a>
+        <a class="feed-pill" href="https://github.com/johnson007385/nekopredict/blob/main/docs/DOCS.md" target="_blank" rel="noopener">Docs</a>
         <div class="topbar-spacer"></div>
         <div class="balance-box">
           <span class="lbl">Play balance</span>
@@ -629,6 +633,7 @@
       <footer>
         <p><b>NekoPredict is a simulator.</b> Every HYPE on this page is play money for figuring out how prediction markets work — no real cash, no wallet connect, no actual betting. Prices come from CoinGecko's public API when it answers; when it doesn't, the page runs a simulated feed instead and labels it as such, up top, where you can see it.</p>
         <p>Your balance and round history live in this browser (localStorage) and disappear if you clear the site data. I can't get them back for you. Nobody can. It's just us and the cat.</p>
+        <p><a href="https://github.com/johnson007385/nekopredict/blob/main/docs/WHITEPAPER.md" target="_blank" rel="noopener">White Paper</a> · <a href="https://github.com/johnson007385/nekopredict/blob/main/docs/DOCS.md" target="_blank" rel="noopener">Documentation</a></p>
       </footer>
     </div>
 
