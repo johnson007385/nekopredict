@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — NekoPredict</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ead8;--panel:#fffaf0;--ink:#211c15;--ink2:#5c5344;--line:#d8c9a8;--accent:#c6531d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.65}
+.top{position:sticky;top:0;background:rgba(243,234,216,.92);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+.top-in{max-width:920px;margin:auto;padding:12px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:"Bricolage Grotesque",sans-serif}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto}
+.top a.nav{color:var(--ink2);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:700}
+.top a.nav:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:920px;margin:34px auto 70px;padding:clamp(24px,5vw,56px);background:var(--panel);border:1.5px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 rgba(198,83,29,.18)}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15}h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.1em 0 .35em}h2{margin-top:1.7em}h3{margin-top:1.4em}
+a{color:var(--accent)}code{font-size:.88em;background:#f3ead8;padding:.1em .35em;border-radius:5px}pre{overflow:auto;background:#211c15;color:#fff3d6;padding:18px;border-radius:10px}pre code{background:none;padding:0}
+blockquote{border-left:4px solid var(--accent);margin:1.4em 0;padding:.2em 1.1em;color:var(--ink2);font-style:italic}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95em}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#f3ead8;font-family:"Bricolage Grotesque",sans-serif}
+hr{border:0;border-top:1.5px dashed var(--line);margin:2.2em 0}li{margin:.35em 0}
+@media(max-width:640px){main{margin:16px;border-radius:10px}body{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a class="brand" href="/">🐱 NekoPredict</a><a class="nav" href="/whitepaper.html">White Paper</a><a class="nav" href="/docs.html">Docs</a><a class="nav" href="/">Play</a></div></header>
+<main>
+<h1>NekoPredict Documentation</h1>
+<p>NekoPredict is a 1-minute HYPE price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.</p>
+<ul>
+<li>Website: https://nekopredict.pages.dev/</li>
+<li>White paper: <a href="/whitepaper.html">White Paper</a></li>
+</ul>
+<h2>How to play</h2>
+<ol>
+<li>Start with <strong>100 virtual HYPE</strong>.</li>
+<li>Each round lasts <strong>1 minute</strong>.</li>
+<li>Choose one of <strong>6 price bands</strong>, enter a stake, and press <strong>Lock it in</strong>.</li>
+<li>Confirmed bets cannot be cancelled.</li>
+<li>The settlement price is the <strong>median price from the final 15 seconds</strong>.</li>
+<li>The band containing the settlement price wins.</li>
+</ol>
+<h2>Price bands</h2>
+<div class="table-wrap"><table><thead><tr><th>Band</th><th>Range from the opening price</th></tr></thead><tbody>
+<tr><td>Down a lot</td><td>Below −1.20%</td></tr>
+<tr><td>Down a bit</td><td>−1.20% to −0.60%</td></tr>
+<tr><td>Down a hair</td><td>−0.60% to 0%</td></tr>
+<tr><td>Up a hair</td><td>0% to +0.60%</td></tr>
+<tr><td>Up a bit</td><td>+0.60% to +1.20%</td></tr>
+<tr><td>Up a lot</td><td>Above +1.20%</td></tr>
+</tbody></table></div>
+<h2>Payout</h2>
+<p>A <strong>1% protocol fee</strong> is deducted from the total pool. The remainder is distributed proportionally among the winners:</p>
+<pre><code>payout = stake × total pool × 0.99 / winning-band pool</code></pre>
+<p>Crowded bands usually pay less. Quiet bands can pay more, but they are generally less likely to win. Estimated payouts may change until the round ends.</p>
+<h2>Important notes</h2>
+<ul>
+<li>Live prices come from CoinGecko&#x27;s public API.</li>
+<li>If the API is unavailable, the website uses a clearly labelled simulated feed.</li>
+<li>Other participants&#x27; pools are simulated, not real players.</li>
+<li>Balance and history are stored only in the browser through <code>localStorage</code>.</li>
+<li>Clearing browser data may delete the balance and history.</li>
+<li>The refill button restores the virtual balance to 100 HYPE.</li>
+<li>NekoPredict is not a trading platform, gambling service, investment product, or source of financial advice.</li>
+</ul>
+</main>
+</body>
+</html>

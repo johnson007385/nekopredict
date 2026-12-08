@@ -4,7 +4,6 @@
 
 Version 1.0 · 8 December 2026  
 Live simulator: https://nekopredict.pages.dev/  
-Repository: https://github.com/johnson007385/nekopredict
 
 > NekoPredict is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.
 
@@ -172,7 +171,6 @@ NekoPredict is deliberately lightweight:
 
 - **Frontend:** one static HTML file containing the interface, styles, and JavaScript.
 - **Hosting:** Cloudflare Pages.
-- **Source control:** GitHub; pushes to the repository trigger deployment.
 - **Price data:** CoinGecko public API from the browser.
 - **Persistence:** browser `localStorage` for virtual balance and round history.
 - **Backend:** none.
