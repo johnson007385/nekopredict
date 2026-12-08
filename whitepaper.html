@@ -3,40 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>White Paper — NekoPredict</title>
+<title>White Paper — 1MINUTE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3ead8;--panel:#fffaf0;--ink:#211c15;--ink2:#5c5344;--line:#d8c9a8;--accent:#c6531d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.65}
-.top{position:sticky;top:0;background:rgba(243,234,216,.92);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
+:root{--bg:#000080;--panel:#000a8f;--ink:#ffffff;--ink2:#d9deff;--line:rgba(255,255,255,.42);--accent:#ffffff}
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1.5px);background-size:7px 7px;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:19px;line-height:1.65}
+.top{position:sticky;top:0;background:rgba(0,0,128,.92);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line)}
 .top-in{max-width:920px;margin:auto;padding:12px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:"Bricolage Grotesque",sans-serif}
 .brand{font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto}
 .top a.nav{color:var(--ink2);text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:700}
 .top a.nav:hover{color:var(--accent);border-color:var(--accent)}
-main{max-width:920px;margin:34px auto 70px;padding:clamp(24px,5vw,56px);background:var(--panel);border:1.5px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 rgba(198,83,29,.18)}
+main{max-width:920px;margin:34px auto 70px;padding:clamp(24px,5vw,56px);background:var(--panel);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,40,.42)}
 h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15}h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.1em 0 .35em}h2{margin-top:1.7em}h3{margin-top:1.4em}
-a{color:var(--accent)}code{font-size:.88em;background:#f3ead8;padding:.1em .35em;border-radius:5px}pre{overflow:auto;background:#211c15;color:#fff3d6;padding:18px;border-radius:10px}pre code{background:none;padding:0}
+a{color:var(--accent)}code{font-size:.88em;background:rgba(255,255,255,.16);padding:.1em .35em;border-radius:5px}pre{overflow:auto;background:#00004d;color:#ffffff;padding:18px;border-radius:10px}pre code{background:none;padding:0}
 blockquote{border-left:4px solid var(--accent);margin:1.4em 0;padding:.2em 1.1em;color:var(--ink2);font-style:italic}
-.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95em}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:#f3ead8;font-family:"Bricolage Grotesque",sans-serif}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95em}th,td{border:1px solid var(--line);padding:9px 12px;text-align:left}th{background:rgba(255,255,255,.14);font-family:"Bricolage Grotesque",sans-serif}
 hr{border:0;border-top:1.5px dashed var(--line);margin:2.2em 0}li{margin:.35em 0}
 @media(max-width:640px){main{margin:16px;border-radius:10px}body{font-size:18px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><a class="brand" href="/">🐱 NekoPredict</a><a class="nav" href="/whitepaper.html">White Paper</a><a class="nav" href="/docs.html">Docs</a><a class="nav" href="/">Play</a></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/">1MINUTE</a><a class="nav" href="/whitepaper.html">White Paper</a><a class="nav" href="/docs.html">Docs</a><a class="nav" href="/">Play</a></div></header>
 <main>
-<h1>NekoPredict White Paper</h1>
+<h1>1MINUTE White Paper</h1>
 <p><strong>Call HYPE&#x27;s next minute — without risking real money.</strong></p>
 <p>Version 1.0 · 8 December 2026 Live simulator: https://nekopredict.pages.dev/</p>
-<blockquote><p>NekoPredict is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.</p></blockquote>
+<blockquote><p>1MINUTE is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.</p></blockquote>
 <h2>Abstract</h2>
-<p>Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. NekoPredict removes those barriers. It presents a short, repeatable market on the price of HYPE: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.</p>
+<p>Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. 1MINUTE removes those barriers. It presents a short, repeatable market on the price of HYPE: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.</p>
 <p>The design is intentionally small. One asset, six outcomes, one minute, one settlement rule, and one payout formula. That constraint makes the market understandable in a single round while preserving the central ideas of a prediction market: outcome bands, pool-based odds, proportional payouts, protocol fees, oracle risk, and settlement design.</p>
 <h2>1. Problem</h2>
 <p>Most people encounter prediction markets through interfaces designed for experienced traders. They are asked to understand wallets, collateral, order books, liquidity, spreads, resolution sources, and market rules before they can place even a practice prediction. The result is a steep learning curve and a real financial cost for experimentation.</p>
 <p>Short-horizon crypto prediction products create a second problem: settlement can depend on a single final price print. A brief spike, stale quote, or temporary feed interruption can decide the result even when it does not represent where the asset traded for most of the closing period.</p>
-<p>NekoPredict addresses both problems:</p>
+<p>1MINUTE addresses both problems:</p>
 <ol>
 <li><strong>No-money practice:</strong> the complete market loop can be learned with virtual funds.</li>
 <li><strong>Readable outcomes:</strong> six named bands replace a dense order book.</li>
@@ -45,7 +45,7 @@ hr{border:0;border-top:1.5px dashed var(--line);margin:2.2em 0}li{margin:.35em 0
 <li><strong>Local-first privacy:</strong> balance and history remain in the player&#x27;s browser.</li>
 </ol>
 <h2>2. Product overview</h2>
-<p>NekoPredict is a single-page web application for predicting the short-term price of HYPE, the Hyperliquid token, quoted in US dollars.</p>
+<p>1MINUTE is a single-page web application for predicting the short-term price of HYPE, the Hyperliquid token, quoted in US dollars.</p>
 <p>Each round:</p>
 <ul>
 <li>lasts <strong>1 minute</strong>;</li>
@@ -61,7 +61,7 @@ hr{border:0;border-top:1.5px dashed var(--line);margin:2.2em 0}li{margin:.35em 0
 <p>The interface shows the current price, price change, chart, band edges, pool sizes, estimated odds, estimated payout, the player&#x27;s bets, and previous round results.</p>
 <h2>3. Market design</h2>
 <h3>3.1 Opening price</h3>
-<p>At the start of a round, NekoPredict records the current HYPE/USD reference price as <code>P0</code>. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.</p>
+<p>At the start of a round, 1MINUTE records the current HYPE/USD reference price as <code>P0</code>. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.</p>
 <h3>3.2 Six outcome bands</h3>
 <p>Each inner band is <strong>0.6% wide</strong>. Two outer bands capture larger moves.</p>
 <div class="table-wrap"><table><thead><tr><th>Band</th><th>Name</th><th>Settlement range relative to opening price</th></tr></thead><tbody>
@@ -81,7 +81,7 @@ P0 × 1.012</code></pre>
 <p>This structure gives the player a directional choice and a magnitude choice at the same time. Predicting “up” is not enough; the player must also decide whether the move is likely to be small, moderate, or large.</p>
 <h3>3.3 Virtual pools</h3>
 <p>Every band begins with a simulated pool representing virtual activity from other participants. Additional simulated stakes may enter during the round. These pools make the odds move and demonstrate an essential prediction-market principle: popular outcomes generally pay less because more winners must share the pool, while unpopular outcomes can pay more when they occur.</p>
-<p>The pools are part of the simulation. They are not deposits from other real users, and NekoPredict is not a multiplayer market in its current form.</p>
+<p>The pools are part of the simulation. They are not deposits from other real users, and 1MINUTE is not a multiplayer market in its current form.</p>
 <h3>3.4 Staking</h3>
 <p>The player selects a band and enters a virtual HYPE amount. Once confirmed:</p>
 <ul>
@@ -93,7 +93,7 @@ P0 × 1.012</code></pre>
 <p>A player may place additional stakes, including stakes in more than one band, subject to the available virtual balance.</p>
 <h2>4. Settlement</h2>
 <h3>4.1 Median closing price</h3>
-<p>NekoPredict samples the reference price during the round. At settlement, it takes the samples recorded in the <strong>final 15 seconds</strong> and calculates their median. That median is the settlement price.</p>
+<p>1MINUTE samples the reference price during the round. At settlement, it takes the samples recorded in the <strong>final 15 seconds</strong> and calculates their median. That median is the settlement price.</p>
 <p>Median settlement reduces the influence of a single abnormal print. For example, if the final samples are:</p>
 <pre><code>59.80, 59.82, 61.50, 59.81, 59.83</code></pre>
 <p>the median is <code>59.82</code>, while the mean would be pulled upward by the <code>61.50</code> spike. The winning band is the band containing the median settlement price.</p>
@@ -127,11 +127,11 @@ Player payout      = 10 × 594 / 150 = 39.60 HYPE
 Net result         = 39.60 − 10 = +29.60 HYPE</code></pre>
 <p>Odds shown before settlement are estimates because simulated pool activity and additional player stakes can change <code>T</code> and <code>W</code> before the round closes.</p>
 <h2>6. Price feed and fallback</h2>
-<p>When available, NekoPredict reads the HYPE/USD price from CoinGecko&#x27;s public API. The interface labels the feed state so the player can distinguish live market data from fallback data.</p>
+<p>When available, 1MINUTE reads the HYPE/USD price from CoinGecko&#x27;s public API. The interface labels the feed state so the player can distinguish live market data from fallback data.</p>
 <p>If the public feed cannot be reached, the application switches to a clearly labelled simulated feed. This keeps the educational game playable during API outages or rate limits, but simulated-feed rounds should not be interpreted as predictions about the real market.</p>
 <p>The current design depends on one public price source. A production market would require a stronger oracle design, such as multiple independent sources, freshness checks, deviation limits, signed observations, and a published dispute process.</p>
 <h2>7. Architecture</h2>
-<p>NekoPredict is deliberately lightweight:</p>
+<p>1MINUTE is deliberately lightweight:</p>
 <ul>
 <li><strong>Frontend:</strong> one static HTML file containing the interface, styles, and JavaScript.</li>
 <li><strong>Hosting:</strong> Cloudflare Pages.</li>
@@ -144,7 +144,7 @@ Net result         = 39.60 − 10 = +29.60 HYPE</code></pre>
 </ul>
 <p>This architecture minimizes operating cost and privacy risk. It also defines the current trust boundary: game state exists only in the player&#x27;s browser and can be modified or erased by clearing site data.</p>
 <h2>8. Privacy and security</h2>
-<p>NekoPredict does not ask for:</p>
+<p>1MINUTE does not ask for:</p>
 <ul>
 <li>a wallet connection;</li>
 <li>a private key or seed phrase;</li>
@@ -192,10 +192,10 @@ Net result         = 39.60 − 10 = +29.60 HYPE</code></pre>
 </ul>
 <p>Any move toward real-money prediction would be a separate product requiring legal review, jurisdiction controls, robust oracle infrastructure, audited settlement, responsible-play safeguards, and a clear custody model.</p>
 <h2>11. Conclusion</h2>
-<p>NekoPredict turns a prediction market into a one-minute learning loop. The player makes a forecast, sees how pool crowding changes the payout, experiences settlement risk, and immediately learns from the result — all without a wallet or real money.</p>
+<p>1MINUTE turns a prediction market into a one-minute learning loop. The player makes a forecast, sees how pool crowding changes the payout, experiences settlement risk, and immediately learns from the result — all without a wallet or real money.</p>
 <p>Its central idea is simple: people learn markets faster by participating in a safe, legible simulation than by reading rules alone. Six bands, a visible pool, a median settlement price, and a transparent payout formula are enough to teach that lesson.</p>
 <h2>Disclaimer</h2>
-<p>NekoPredict is for education and entertainment. It is not a gambling service, investment product, trading platform, or source of financial advice. Virtual balances and payouts cannot be withdrawn, transferred, redeemed, or exchanged for real assets.</p>
+<p>1MINUTE is for education and entertainment. It is not a gambling service, investment product, trading platform, or source of financial advice. Virtual balances and payouts cannot be withdrawn, transferred, redeemed, or exchanged for real assets.</p>
 </main>
 </body>
 </html>

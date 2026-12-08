@@ -1,15 +1,15 @@
-# NekoPredict White Paper
+# 1MINUTE White Paper
 
 **Call HYPE's next minute — without risking real money.**
 
 Version 1.0 · 8 December 2026  
 Live simulator: https://nekopredict.pages.dev/  
 
-> NekoPredict is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.
+> 1MINUTE is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.
 
 ## Abstract
 
-Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. NekoPredict removes those barriers. It presents a short, repeatable market on the price of HYPE: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.
+Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. 1MINUTE removes those barriers. It presents a short, repeatable market on the price of HYPE: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.
 
 The design is intentionally small. One asset, six outcomes, one minute, one settlement rule, and one payout formula. That constraint makes the market understandable in a single round while preserving the central ideas of a prediction market: outcome bands, pool-based odds, proportional payouts, protocol fees, oracle risk, and settlement design.
 
@@ -19,7 +19,7 @@ Most people encounter prediction markets through interfaces designed for experie
 
 Short-horizon crypto prediction products create a second problem: settlement can depend on a single final price print. A brief spike, stale quote, or temporary feed interruption can decide the result even when it does not represent where the asset traded for most of the closing period.
 
-NekoPredict addresses both problems:
+1MINUTE addresses both problems:
 
 1. **No-money practice:** the complete market loop can be learned with virtual funds.
 2. **Readable outcomes:** six named bands replace a dense order book.
@@ -29,7 +29,7 @@ NekoPredict addresses both problems:
 
 ## 2. Product overview
 
-NekoPredict is a single-page web application for predicting the short-term price of HYPE, the Hyperliquid token, quoted in US dollars.
+1MINUTE is a single-page web application for predicting the short-term price of HYPE, the Hyperliquid token, quoted in US dollars.
 
 Each round:
 
@@ -49,7 +49,7 @@ The interface shows the current price, price change, chart, band edges, pool siz
 
 ### 3.1 Opening price
 
-At the start of a round, NekoPredict records the current HYPE/USD reference price as `P0`. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.
+At the start of a round, 1MINUTE records the current HYPE/USD reference price as `P0`. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.
 
 ### 3.2 Six outcome bands
 
@@ -80,7 +80,7 @@ This structure gives the player a directional choice and a magnitude choice at t
 
 Every band begins with a simulated pool representing virtual activity from other participants. Additional simulated stakes may enter during the round. These pools make the odds move and demonstrate an essential prediction-market principle: popular outcomes generally pay less because more winners must share the pool, while unpopular outcomes can pay more when they occur.
 
-The pools are part of the simulation. They are not deposits from other real users, and NekoPredict is not a multiplayer market in its current form.
+The pools are part of the simulation. They are not deposits from other real users, and 1MINUTE is not a multiplayer market in its current form.
 
 ### 3.4 Staking
 
@@ -97,7 +97,7 @@ A player may place additional stakes, including stakes in more than one band, su
 
 ### 4.1 Median closing price
 
-NekoPredict samples the reference price during the round. At settlement, it takes the samples recorded in the **final 15 seconds** and calculates their median. That median is the settlement price.
+1MINUTE samples the reference price during the round. At settlement, it takes the samples recorded in the **final 15 seconds** and calculates their median. That median is the settlement price.
 
 Median settlement reduces the influence of a single abnormal print. For example, if the final samples are:
 
@@ -159,7 +159,7 @@ Odds shown before settlement are estimates because simulated pool activity and a
 
 ## 6. Price feed and fallback
 
-When available, NekoPredict reads the HYPE/USD price from CoinGecko's public API. The interface labels the feed state so the player can distinguish live market data from fallback data.
+When available, 1MINUTE reads the HYPE/USD price from CoinGecko's public API. The interface labels the feed state so the player can distinguish live market data from fallback data.
 
 If the public feed cannot be reached, the application switches to a clearly labelled simulated feed. This keeps the educational game playable during API outages or rate limits, but simulated-feed rounds should not be interpreted as predictions about the real market.
 
@@ -167,7 +167,7 @@ The current design depends on one public price source. A production market would
 
 ## 7. Architecture
 
-NekoPredict is deliberately lightweight:
+1MINUTE is deliberately lightweight:
 
 - **Frontend:** one static HTML file containing the interface, styles, and JavaScript.
 - **Hosting:** Cloudflare Pages.
@@ -182,7 +182,7 @@ This architecture minimizes operating cost and privacy risk. It also defines the
 
 ## 8. Privacy and security
 
-NekoPredict does not ask for:
+1MINUTE does not ask for:
 
 - a wallet connection;
 - a private key or seed phrase;
@@ -238,10 +238,10 @@ Any move toward real-money prediction would be a separate product requiring lega
 
 ## 11. Conclusion
 
-NekoPredict turns a prediction market into a one-minute learning loop. The player makes a forecast, sees how pool crowding changes the payout, experiences settlement risk, and immediately learns from the result — all without a wallet or real money.
+1MINUTE turns a prediction market into a one-minute learning loop. The player makes a forecast, sees how pool crowding changes the payout, experiences settlement risk, and immediately learns from the result — all without a wallet or real money.
 
 Its central idea is simple: people learn markets faster by participating in a safe, legible simulation than by reading rules alone. Six bands, a visible pool, a median settlement price, and a transparent payout formula are enough to teach that lesson.
 
 ## Disclaimer
 
-NekoPredict is for education and entertainment. It is not a gambling service, investment product, trading platform, or source of financial advice. Virtual balances and payouts cannot be withdrawn, transferred, redeemed, or exchanged for real assets.
+1MINUTE is for education and entertainment. It is not a gambling service, investment product, trading platform, or source of financial advice. Virtual balances and payouts cannot be withdrawn, transferred, redeemed, or exchanged for real assets.

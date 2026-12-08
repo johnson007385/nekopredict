@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>NekoPredict — Call HYPE's next minute (simulator)</title>
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/assets/1minute-logo.png" />
+    <title>1MINUTE — Call HYPE's next minute</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -13,48 +13,48 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
 
       :root {
-        --bg: #f6f1e5;
-        --panel: #fffdf6;
-        --panel-2: #efe8d6;
-        --ink: #221d14;
-        --ink-2: #5d5544;
-        --ink-3: #8d8271;
-        --line: #ddd2ba;
-        --line-strong: #c4b48f;
-        --accent: #c8501b;
-        --accent-strong: #a63e10;
-        --accent-soft: #fbe7d3;
-        --up: #2e7d4f;
-        --up-soft: #e0efe2;
-        --down: #bf3b2b;
-        --down-soft: #f9e3dd;
-        --gold: #a97b06;
-        --note-bg: #ffe58a;
-        --note-ink: #4a3d10;
-        --shadow: 0 1px 2px rgba(50, 40, 18, .07), 0 10px 26px rgba(50, 40, 18, .07);
-        --radius: 10px;
+        --bg: #000080;
+        --panel: #000a8f;
+        --panel-2: #00109f;
+        --ink: #ffffff;
+        --ink-2: #d9deff;
+        --ink-3: #aeb8ff;
+        --line: rgba(255,255,255,.38);
+        --line-strong: rgba(255,255,255,.72);
+        --accent: #ffffff;
+        --accent-strong: #dbe2ff;
+        --accent-soft: rgba(255,255,255,.16);
+        --up: #7dffb0;
+        --up-soft: rgba(46,160,90,.28);
+        --down: #ff9a9a;
+        --down-soft: rgba(190,50,50,.30);
+        --gold: #ffe58a;
+        --note-bg: #ffffff;
+        --note-ink: #000080;
+        --shadow: 0 18px 44px rgba(0,0,40,.38);
+        --radius: 6px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #171410;
-          --panel: #211c15;
-          --panel-2: #2b251b;
-          --ink: #f0e8d7;
-          --ink-2: #bcae97;
-          --ink-3: #877c68;
-          --line: #3c3423;
-          --line-strong: #57492c;
-          --accent: #f07f3c;
-          --accent-strong: #ffa25e;
-          --accent-soft: #3b2412;
-          --up: #4cc38a;
-          --up-soft: #14301f;
-          --down: #f0766b;
-          --down-soft: #3a1d18;
-          --gold: #e3b341;
-          --note-bg: #6e5c1c;
-          --note-ink: #ffedb0;
-          --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
+          --bg: #000080;
+        --panel: #000a8f;
+        --panel-2: #00109f;
+        --ink: #ffffff;
+        --ink-2: #d9deff;
+        --ink-3: #aeb8ff;
+        --line: rgba(255,255,255,.38);
+        --line-strong: rgba(255,255,255,.72);
+        --accent: #ffffff;
+        --accent-strong: #dbe2ff;
+        --accent-soft: rgba(255,255,255,.16);
+        --up: #7dffb0;
+        --up-soft: rgba(46,160,90,.28);
+        --down: #ff9a9a;
+        --down-soft: rgba(190,50,50,.30);
+        --gold: #ffe58a;
+        --note-bg: #ffffff;
+        --note-ink: #000080;
+        --shadow: 0 18px 44px rgba(0,0,40,.38);
         }
       }
 
@@ -62,7 +62,10 @@
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        background: var(--bg);
+        background-color: var(--bg);
+        background-image: radial-gradient(rgba(255,255,255,.20) 1px, transparent 1.5px), radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.5px);
+        background-size: 7px 7px, 11px 11px;
+        background-position: 0 0, 3px 5px;
         color: var(--ink);
         font-family: "Newsreader", Georgia, "Times New Roman", serif;
         font-size: 17px;
@@ -81,6 +84,12 @@
       s { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 
       .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 64px; }
+      .brand-hero { display:flex; align-items:center; gap:clamp(18px,4vw,44px); padding:clamp(26px,5vw,54px) 0 8px; }
+      .brand-hero img { width:clamp(132px,24vw,240px); aspect-ratio:1; object-fit:cover; border:1.5px solid rgba(255,255,255,.75); border-radius:50%; box-shadow:0 18px 44px rgba(0,0,40,.45); }
+      .brand-kicker { font-family:"JetBrains Mono",monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); font-size:.78rem; }
+      .brand-name { font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(3rem,9vw,6.5rem); line-height:.92; font-weight:800; letter-spacing:-.04em; margin:.08em 0; }
+      .brand-tag { font-size:clamp(1.15rem,2.6vw,1.55rem); color:var(--ink-2); margin:0; }
+      @media(max-width:640px){.brand-hero{align-items:flex-start}.brand-hero img{width:112px}}
 
       /* ---------- top utility bar ---------- */
       .topbar {
@@ -271,7 +280,7 @@
       .form-err.show { display: block; }
       .btn-stake {
         width: 100%; margin-top: 15px; border: none; border-radius: 8px;
-        background: var(--accent); color: #fff; font-weight: 800; font-size: 1.02rem;
+        background: var(--accent); color: #000080; font-weight: 800; font-size: 1.02rem;
         padding: 13px 16px; min-height: 3rem; box-shadow: 0 3px 0 var(--accent-strong);
       }
       .btn-stake:hover { background: var(--accent-strong); }
@@ -397,7 +406,7 @@
       .modal-btns { display: flex; gap: 9px; }
       .modal-btns button { flex: 1; border-radius: 8px; padding: 12px; font-weight: 800; min-height: 3rem; }
       .btn-ghost { background: var(--panel-2); border: 1px solid var(--line); color: var(--ink); }
-      .btn-solid { background: var(--accent); border: none; color: #fff; }
+      .btn-solid { background: var(--accent); border: none; color: #000080; }
       .btn-solid:hover { background: var(--accent-strong); }
       .btn-danger { background: var(--down); border: none; color: #fff; }
 
@@ -410,6 +419,7 @@
   <body>
     <div class="topbar">
       <div class="topbar-in">
+        <a class="feed-pill" href="/" style="font-weight:800;color:var(--ink)">1MINUTE</a>
         <span class="feed-pill" id="feedPill">
           <span class="feed-dot pulse" id="feedDot"></span>
           <span id="feedLabel">Checking the price feed…</span>
@@ -427,6 +437,14 @@
     </div>
 
     <div class="wrap">
+      <section class="brand-hero" aria-label="1MINUTE">
+        <img src="/assets/1minute-logo.webp" alt="1MINUTE hourglass coin logo" />
+        <div>
+          <div class="brand-kicker">Six bands · Sixty seconds · One call</div>
+          <div class="brand-name">1MINUTE</div>
+          <p class="brand-tag">Call where HYPE lands in the next minute.</p>
+        </div>
+      </section>
       <div class="intro">
         <p>Hi. Quick intro before you start betting fake money: <b>I'm a person, I built this over a couple of nights,</b> and it's a HYPE prediction game that needs no wallet and no real money. Pick where the price lands in one minute, win fake HYPE, feel briefly clever. <span class="sig-inline">That's the whole pitch. The game's below.</span></p>
         <div class="intro-scribble hand" aria-hidden="true">still can't call the next minute to save my life, btw</div>
@@ -533,7 +551,7 @@
           </div>
           <div>
             <p class="margin-note hand" aria-hidden="true">one minute turns out to be both too short and too long</p>
-            <p class="margin-note second hand" aria-hidden="true">the cat in the name does nothing. she just supervises</p>
+            <p class="margin-note second hand" aria-hidden="true">the hourglass does nothing. it just judges</p>
           </div>
         </div>
       </section>
@@ -616,7 +634,7 @@
           </div>
           <div class="diary-entry">
             <span class="d-date">Dec 6</span>
-            <p>Renamed the whole thing <b>NekoPredict</b>. Shorter, fits in the browser tab, and I kept typing the old name wrong anyway.</p>
+            <p>Renamed the whole thing <b>1MINUTE</b>. Shorter, fits in the browser tab, and it says exactly how long you have.</p>
           </div>
           <div class="diary-entry">
             <span class="d-date">Dec 6</span>
@@ -631,8 +649,8 @@
       </aside>
 
       <footer>
-        <p><b>NekoPredict is a simulator.</b> Every HYPE on this page is play money for figuring out how prediction markets work — no real cash, no wallet connect, no actual betting. Prices come from CoinGecko's public API when it answers; when it doesn't, the page runs a simulated feed instead and labels it as such, up top, where you can see it.</p>
-        <p>Your balance and round history live in this browser (localStorage) and disappear if you clear the site data. I can't get them back for you. Nobody can. It's just us and the cat.</p>
+        <p><b>1MINUTE is a simulator.</b> Every HYPE on this page is play money for figuring out how prediction markets work — no real cash, no wallet connect, no actual betting. Prices come from CoinGecko's public API when it answers; when it doesn't, the page runs a simulated feed instead and labels it as such, up top, where you can see it.</p>
+        <p>Your balance and round history live in this browser (localStorage) and disappear if you clear the site data. I can't get them back for you. Nobody can. It's just us and the hourglass.</p>
         <p><a href="/whitepaper.html">White Paper</a> · <a href="/docs.html">Documentation</a></p>
       </footer>
     </div>

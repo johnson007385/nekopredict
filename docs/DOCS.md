@@ -1,6 +1,6 @@
-# NekoPredict Documentation
+# 1MINUTE Documentation
 
-NekoPredict is a 1-minute HYPE price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
+1MINUTE is a 1-minute HYPE price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
 
 - Website: https://nekopredict.pages.dev/
 - White paper: [WHITEPAPER.md](WHITEPAPER.md)
@@ -43,4 +43,4 @@ Crowded bands usually pay less. Quiet bands can pay more, but they are generally
 - Balance and history are stored only in the browser through `localStorage`.
 - Clearing browser data may delete the balance and history.
 - The refill button restores the virtual balance to 100 HYPE.
-- NekoPredict is not a trading platform, gambling service, investment product, or source of financial advice.
+- 1MINUTE is not a trading platform, gambling service, investment product, or source of financial advice.
