@@ -2,7 +2,7 @@
 
 **Call HYPE's next minute — without risking real money.**
 
-Version 1.0 · 8 December 2026  
+Version 1.0  
 Live simulator: https://nekopredict.pages.dev/  
 
 > 1MINUTE is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.
