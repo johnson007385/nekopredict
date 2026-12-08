@@ -1,6 +1,6 @@
 # NekoPredict White Paper
 
-**Call HYPE's next 3 minutes — without risking real money.**
+**Call HYPE's next minute — without risking real money.**
 
 Version 1.0 · 8 December 2026  
 Live simulator: https://nekopredict.pages.dev/  
@@ -10,9 +10,9 @@ Repository: https://github.com/johnson007385/nekopredict
 
 ## Abstract
 
-Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. NekoPredict removes those barriers. It presents a short, repeatable market on the price of HYPE: every three minutes, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.
+Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. NekoPredict removes those barriers. It presents a short, repeatable market on the price of HYPE: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.
 
-The design is intentionally small. One asset, six outcomes, three minutes, one settlement rule, and one payout formula. That constraint makes the market understandable in a single round while preserving the central ideas of a prediction market: outcome bands, pool-based odds, proportional payouts, protocol fees, oracle risk, and settlement design.
+The design is intentionally small. One asset, six outcomes, one minute, one settlement rule, and one payout formula. That constraint makes the market understandable in a single round while preserving the central ideas of a prediction market: outcome bands, pool-based odds, proportional payouts, protocol fees, oracle risk, and settlement design.
 
 ## 1. Problem
 
@@ -34,7 +34,7 @@ NekoPredict is a single-page web application for predicting the short-term price
 
 Each round:
 
-- lasts **3 minutes**;
+- lasts **1 minute**;
 - opens at the current reference price;
 - divides the possible settlement range into **six bands**;
 - gives the player a virtual balance beginning at **100 HYPE**;
@@ -240,7 +240,7 @@ Any move toward real-money prediction would be a separate product requiring lega
 
 ## 11. Conclusion
 
-NekoPredict turns a prediction market into a three-minute learning loop. The player makes a forecast, sees how pool crowding changes the payout, experiences settlement risk, and immediately learns from the result — all without a wallet or real money.
+NekoPredict turns a prediction market into a one-minute learning loop. The player makes a forecast, sees how pool crowding changes the payout, experiences settlement risk, and immediately learns from the result — all without a wallet or real money.
 
 Its central idea is simple: people learn markets faster by participating in a safe, legible simulation than by reading rules alone. Six bands, a visible pool, a median settlement price, and a transparent payout formula are enough to teach that lesson.
 

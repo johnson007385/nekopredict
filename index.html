@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>NekoPredict — Call HYPE's next 3 minutes (simulator)</title>
+    <title>NekoPredict — Call HYPE's next minute (simulator)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -428,8 +428,8 @@
 
     <div class="wrap">
       <div class="intro">
-        <p>Hi. Quick intro before you start betting fake money: <b>I'm a person, I built this over a couple of nights,</b> and it's a HYPE prediction game that needs no wallet and no real money. Pick where the price lands in three minutes, win fake HYPE, feel briefly clever. <span class="sig-inline">That's the whole pitch. The game's below.</span></p>
-        <div class="intro-scribble hand" aria-hidden="true">still can't call the next 3 minutes to save my life, btw</div>
+        <p>Hi. Quick intro before you start betting fake money: <b>I'm a person, I built this over a couple of nights,</b> and it's a HYPE prediction game that needs no wallet and no real money. Pick where the price lands in one minute, win fake HYPE, feel briefly clever. <span class="sig-inline">That's the whole pitch. The game's below.</span></p>
+        <div class="intro-scribble hand" aria-hidden="true">still can't call the next minute to save my life, btw</div>
       </div>
 
       <div class="layout">
@@ -527,12 +527,12 @@
         <h2>Why I built this</h2>
         <div class="why-grid">
           <div class="prose">
-            <p>I kept getting into arguments about where HYPE was heading next. Not sensible long-term arguments — dumb, specific ones. "It's up in the next three minutes." "No it isn't." Nobody ever wrote anything down, so nobody ever had to admit they were wrong. It was a terrible system.</p>
+            <p>I kept getting into arguments about where HYPE was heading next. Not sensible long-term arguments — dumb, specific ones. "It's up in the next minute." "No it isn't." Nobody ever wrote anything down, so nobody ever had to admit they were wrong. It was a terrible system.</p>
             <p>Then I poked around a real prediction market — a HYPE one, running on actual money — and thought: I want this, minus the part where being wrong costs me real cash. So I built a <s>serious forecasting platform</s> toy version. Fake HYPE, real bragging rights, and rounds short enough that you can't hide behind "well, long term though…"</p>
             <p>Everything runs right here in your browser. No account, no wallet connect, nobody to email when you lose. Especially not me.</p>
           </div>
           <div>
-            <p class="margin-note hand" aria-hidden="true">three minutes turns out to be both too short and too long</p>
+            <p class="margin-note hand" aria-hidden="true">one minute turns out to be both too short and too long</p>
             <p class="margin-note second hand" aria-hidden="true">the cat in the name does nothing. she just supervises</p>
           </div>
         </div>
@@ -626,7 +626,7 @@
       </section>
 
       <aside class="postit" aria-label="A note from the maker">
-        <p>note to self: you are still bad at calling the next three minutes. the game is not the problem.</p>
+        <p>note to self: you are still bad at calling the next minute. the game is not the problem.</p>
         <p class="sig">— me</p>
       </aside>
 
@@ -672,7 +672,7 @@
     (function () {
       "use strict";
       /* ================= Konfigurasi ================= */
-      var ROUND_MS = 180000;          /* 3 menit per ronde */
+      var ROUND_MS = 60000;           /* 1 menit per ronde */
       var SETTLE_MS = 2800;           /* jeda "menghitung penyelesaian" */
       var RESULT_MS = 11000;          /* lama hasil ditampilkan sebelum ronde baru */
       var TICK_MS = 1500;             /* interval gerak harga */

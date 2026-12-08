@@ -1,6 +1,6 @@
 # NekoPredict Documentation
 
-NekoPredict is a 3-minute HYPE price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
+NekoPredict is a 1-minute HYPE price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
 
 - Website: https://nekopredict.pages.dev/
 - White paper: [WHITEPAPER.md](WHITEPAPER.md)
@@ -8,7 +8,7 @@ NekoPredict is a 3-minute HYPE price prediction simulator. All balances are virt
 ## How to play
 
 1. Start with **100 virtual HYPE**.
-2. Each round lasts **3 minutes**.
+2. Each round lasts **1 minute**.
 3. Choose one of **6 price bands**, enter a stake, and press **Lock it in**.
 4. Confirmed bets cannot be cancelled.
 5. The settlement price is the **median price from the final 15 seconds**.
