@@ -700,6 +700,7 @@
       var SEED_PRICE = 61.90;         /* harga HYPE terakhir diketahui saat halaman dibuat */
       var LS_BALANCE = "nekoprediksi_balance_v1";
       var LS_HISTORY = "nekoprediksi_history_v1";
+      var LS_ROUND_SEQ = "1minute_round_seq_v1";
 
       /* ================= Util ================= */
       function $(id) { return document.getElementById(id); }
@@ -747,7 +748,10 @@
       var price = SEED_PRICE;
       var feedMode = "sim";           /* "live" | "sim" */
       var feedEverLive = false;
-      var roundSeq = histData.length ? (histData[0].id + 1) : 1;
+      var storedRoundSeq = loadLS(LS_ROUND_SEQ, 0);
+      if (typeof storedRoundSeq !== "number" || !isFinite(storedRoundSeq) || storedRoundSeq < 0) storedRoundSeq = 0;
+      var roundSeq = Math.max(histData.length ? (histData[0].id + 1) : 1, storedRoundSeq + 1);
+      var roundTimer = null;
       var round = null;               /* ronde aktif */
       var phase = "open";             /* open | settling | result */
       var selectedBand = 3;
@@ -874,6 +878,7 @@
           userBets: []
         };
         phase = "open";
+        saveLS(LS_ROUND_SEQ, round.id);
         lastResult = null;
         selectedBand = 3;
         $("resultBanner").className = "result-banner";
@@ -883,10 +888,12 @@
       }
 
       function settleRound() {
+        if (phase !== "open") return;
         phase = "settling";
         renderCountdown();
         renderStakePanelState();
-        setTimeout(function () {
+        roundTimer = setTimeout(function () {
+          roundTimer = null;
           var cutoff = round.endTime - MEDIAN_WINDOW_MS;
           var winSamples = round.samples.filter(function (s) { return s.t >= cutoff; }).map(function (s) { return s.p; });
           if (winSamples.length < 3) winSamples = round.samples.map(function (s) { return s.p; });
@@ -923,7 +930,8 @@
           phase = "result";
           renderAll();
           renderResultBanner();
-          setTimeout(newRound, RESULT_MS);
+          if (roundTimer) clearTimeout(roundTimer);
+          roundTimer = setTimeout(function () { roundTimer = null; resultDeadline = null; newRound(); }, RESULT_MS);
         }, SETTLE_MS);
       }
 
@@ -1228,7 +1236,11 @@
           var s = Math.ceil(remain / 1000);
           $("countVal").textContent = "0:" + String(s).padStart(2, "0");
           $("progressBar").style.width = (remain / RESULT_MS * 100) + "%";
-          if (remain <= 0) resultDeadline = null;
+          if (remain <= 0) {
+            resultDeadline = null;
+            if (roundTimer) { clearTimeout(roundTimer); roundTimer = null; }
+            newRound();
+          }
         }
       }, 200);
       setInterval(tickPrice, TICK_MS);
