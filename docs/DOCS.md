@@ -1,46 +1,46 @@
-# Dokumentasi NekoPredict
+# NekoPredict Documentation
 
-NekoPredict adalah simulator prediksi harga HYPE selama 3 menit. Semua saldo bersifat virtual: tanpa wallet, deposit, dan uang asli.
+NekoPredict is a 3-minute HYPE price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
 
 - Website: https://nekopredict.pages.dev/
 - White paper: [WHITEPAPER.md](WHITEPAPER.md)
 
-## Cara bermain
+## How to play
 
-1. Pemain mulai dengan **100 HYPE virtual**.
-2. Setiap ronde berlangsung **3 menit**.
-3. Pilih satu dari **6 band harga**, masukkan stake, lalu tekan **Lock it in**.
-4. Taruhan yang sudah masuk tidak bisa dibatalkan.
-5. Harga penyelesaian adalah **median harga selama 15 detik terakhir**.
-6. Band yang berisi harga penyelesaian menjadi pemenang.
+1. Start with **100 virtual HYPE**.
+2. Each round lasts **3 minutes**.
+3. Choose one of **6 price bands**, enter a stake, and press **Lock it in**.
+4. Confirmed bets cannot be cancelled.
+5. The settlement price is the **median price from the final 15 seconds**.
+6. The band containing the settlement price wins.
 
-## Band harga
+## Price bands
 
-| Band | Rentang dari harga pembuka |
+| Band | Range from the opening price |
 |---|---|
-| Down a lot | Di bawah −1,20% |
-| Down a bit | −1,20% sampai −0,60% |
-| Down a hair | −0,60% sampai 0% |
-| Up a hair | 0% sampai +0,60% |
-| Up a bit | +0,60% sampai +1,20% |
-| Up a lot | Di atas +1,20% |
+| Down a lot | Below −1.20% |
+| Down a bit | −1.20% to −0.60% |
+| Down a hair | −0.60% to 0% |
+| Up a hair | 0% to +0.60% |
+| Up a bit | +0.60% to +1.20% |
+| Up a lot | Above +1.20% |
 
 ## Payout
 
-Fee protokol sebesar **1%** dipotong dari total pool. Sisanya dibagi ke pemenang secara proporsional:
+A **1% protocol fee** is deducted from the total pool. The remainder is distributed proportionally among the winners:
 
 ```text
-payout = stake × total pool × 0,99 / pool band pemenang
+payout = stake × total pool × 0.99 / winning-band pool
 ```
 
-Band yang ramai biasanya membayar lebih kecil. Band yang sepi dapat membayar lebih besar, tetapi umumnya lebih sulit terjadi. Estimasi payout dapat berubah sampai ronde selesai.
+Crowded bands usually pay less. Quiet bands can pay more, but they are generally less likely to win. Estimated payouts may change until the round ends.
 
-## Hal penting
+## Important notes
 
-- Harga live berasal dari API publik CoinGecko.
-- Jika API gagal, website memakai feed simulasi yang diberi label jelas.
-- Pool peserta lain adalah simulasi, bukan pemain asli.
-- Saldo dan riwayat hanya disimpan di browser melalui `localStorage`.
-- Membersihkan data browser dapat menghapus saldo dan riwayat.
-- Tombol refill mengembalikan saldo virtual menjadi 100 HYPE.
-- NekoPredict bukan platform trading, layanan judi, produk investasi, atau nasihat keuangan.
+- Live prices come from CoinGecko's public API.
+- If the API is unavailable, the website uses a clearly labelled simulated feed.
+- Other participants' pools are simulated, not real players.
+- Balance and history are stored only in the browser through `localStorage`.
+- Clearing browser data may delete the balance and history.
+- The refill button restores the virtual balance to 100 HYPE.
+- NekoPredict is not a trading platform, gambling service, investment product, or source of financial advice.
