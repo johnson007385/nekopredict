@@ -2,7 +2,7 @@
 
 1MINUTE is a 1-minute ETH price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
 
-- Website: https://nekopredict.pages.dev/
+- Website: https://1minute.pages.dev/
 - White paper: [WHITEPAPER.md](WHITEPAPER.md)
 
 ## How to play
