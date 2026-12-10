@@ -1265,5 +1265,6 @@
       fetchCoinGecko();
     })();
     </script>
-  </body>
+  <script>document.getElementById('copyCaBtn').addEventListener('click',async function(){try{await navigator.clipboard.writeText(document.getElementById('tokenCa').textContent.trim());this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500);}catch(e){}});</script>
+</body>
 </html>
