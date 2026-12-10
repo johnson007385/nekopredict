@@ -1,15 +1,15 @@
 # 1MINUTE White Paper
 
-**Call HYPE's next minute — without risking real money.**
+**Call ETH's next minute — without risking real money.**
 
 Version 1.0  
 Live simulator: https://nekopredict.pages.dev/  
 
-> 1MINUTE is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.
+> 1MINUTE is an educational simulator. Every ETH balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.
 
 ## Abstract
 
-Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. 1MINUTE removes those barriers. It presents a short, repeatable market on the price of HYPE: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.
+Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. 1MINUTE removes those barriers. It presents a short, repeatable market on the price of ETH: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual ETH, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.
 
 The design is intentionally small. One asset, six outcomes, one minute, one settlement rule, and one payout formula. That constraint makes the market understandable in a single round while preserving the central ideas of a prediction market: outcome bands, pool-based odds, proportional payouts, protocol fees, oracle risk, and settlement design.
 
@@ -29,14 +29,14 @@ Short-horizon crypto prediction products create a second problem: settlement can
 
 ## 2. Product overview
 
-1MINUTE is a single-page web application for predicting the short-term price of HYPE, the Hyperliquid token, quoted in US dollars.
+1MINUTE is a single-page web application for predicting the short-term price of ETH, the Ethereum token, quoted in US dollars.
 
 Each round:
 
 - lasts **1 minute**;
 - opens at the current reference price;
 - divides the possible settlement range into **six bands**;
-- gives the player a virtual balance beginning at **100 HYPE**;
+- gives the player a virtual balance beginning at **100 ETH**;
 - allows one or more virtual stakes during the round;
 - closes staking when the countdown ends;
 - settles using the **median price sampled during the final 15 seconds**;
@@ -49,7 +49,7 @@ The interface shows the current price, price change, chart, band edges, pool siz
 
 ### 3.1 Opening price
 
-At the start of a round, 1MINUTE records the current HYPE/USD reference price as `P0`. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.
+At the start of a round, 1MINUTE records the current ETH/USD reference price as `P0`. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.
 
 ### 3.2 Six outcome bands
 
@@ -84,7 +84,7 @@ The pools are part of the simulation. They are not deposits from other real user
 
 ### 3.4 Staking
 
-The player selects a band and enters a virtual HYPE amount. Once confirmed:
+The player selects a band and enters a virtual ETH amount. Once confirmed:
 
 - the amount is deducted from the virtual balance;
 - the amount is added to that band's pool;
@@ -115,8 +115,8 @@ Exactly one band wins each completed round. If the player's stake is in that ban
 
 Let:
 
-- `T` = total virtual HYPE staked across all six bands;
-- `W` = total virtual HYPE staked in the winning band;
+- `T` = total virtual ETH staked across all six bands;
+- `W` = total virtual ETH staked in the winning band;
 - `S` = the player's winning stake;
 - `F` = protocol fee rate, currently `1%`.
 
@@ -142,24 +142,24 @@ Odds = T × (1 − F) / W
 
 Suppose:
 
-- total pool: 600 virtual HYPE;
-- winning-band pool: 150 virtual HYPE;
-- player's winning stake: 10 virtual HYPE;
+- total pool: 600 virtual ETH;
+- winning-band pool: 150 virtual ETH;
+- player's winning stake: 10 virtual ETH;
 - fee: 1%.
 
 Then:
 
 ```text
-Distributable pool = 600 × 0.99 = 594 HYPE
-Player payout      = 10 × 594 / 150 = 39.60 HYPE
-Net result         = 39.60 − 10 = +29.60 HYPE
+Distributable pool = 600 × 0.99 = 594 ETH
+Player payout      = 10 × 594 / 150 = 39.60 ETH
+Net result         = 39.60 − 10 = +29.60 ETH
 ```
 
 Odds shown before settlement are estimates because simulated pool activity and additional player stakes can change `T` and `W` before the round closes.
 
 ## 6. Price feed and fallback
 
-When available, 1MINUTE reads the HYPE/USD price from CoinGecko's public API. The interface labels the feed state so the player can distinguish live market data from fallback data.
+When available, 1MINUTE reads the ETH/USD price from CoinGecko's public API. The interface labels the feed state so the player can distinguish live market data from fallback data.
 
 If the public feed cannot be reached, the application switches to a clearly labelled simulated feed. This keeps the educational game playable during API outages or rate limits, but simulated-feed rounds should not be interpreted as predictions about the real market.
 

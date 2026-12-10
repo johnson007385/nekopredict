@@ -27,11 +27,11 @@ hr{border:0;border-top:1.5px dashed var(--line);margin:2.2em 0}li{margin:.35em 0
 <header class="top"><div class="top-in"><a class="brand" href="/">1MINUTE</a><a class="nav" href="/whitepaper.html">White Paper</a><a class="nav" href="/docs.html">Docs</a><a class="nav" href="/">Play</a></div></header>
 <main>
 <h1>1MINUTE White Paper</h1>
-<p><strong>Call HYPE&#x27;s next minute — without risking real money.</strong></p>
+<p><strong>Call ETH&#x27;s next minute — without risking real money.</strong></p>
 <p>Version 1.0 Live simulator: https://nekopredict.pages.dev/</p>
-<blockquote><p>1MINUTE is an educational simulator. Every HYPE balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.</p></blockquote>
+<blockquote><p>1MINUTE is an educational simulator. Every ETH balance, pool, bet, and payout inside the application is virtual. It does not connect to a wallet, accept deposits, execute trades, or provide financial advice.</p></blockquote>
 <h2>Abstract</h2>
-<p>Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. 1MINUTE removes those barriers. It presents a short, repeatable market on the price of HYPE: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual HYPE, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.</p>
+<p>Prediction markets turn opinions about the future into prices, but learning how they work usually requires an account, a wallet, and real money at risk. 1MINUTE removes those barriers. It presents a short, repeatable market on the price of ETH: every minute, the player predicts which of six price bands will contain the settlement price. The player starts with 100 virtual ETH, studies the live chart and pool distribution, places a virtual stake, and receives a proportional share of the pool if the selected band wins.</p>
 <p>The design is intentionally small. One asset, six outcomes, one minute, one settlement rule, and one payout formula. That constraint makes the market understandable in a single round while preserving the central ideas of a prediction market: outcome bands, pool-based odds, proportional payouts, protocol fees, oracle risk, and settlement design.</p>
 <h2>1. Problem</h2>
 <p>Most people encounter prediction markets through interfaces designed for experienced traders. They are asked to understand wallets, collateral, order books, liquidity, spreads, resolution sources, and market rules before they can place even a practice prediction. The result is a steep learning curve and a real financial cost for experimentation.</p>
@@ -45,13 +45,13 @@ hr{border:0;border-top:1.5px dashed var(--line);margin:2.2em 0}li{margin:.35em 0
 <li><strong>Local-first privacy:</strong> balance and history remain in the player&#x27;s browser.</li>
 </ol>
 <h2>2. Product overview</h2>
-<p>1MINUTE is a single-page web application for predicting the short-term price of HYPE, the Hyperliquid token, quoted in US dollars.</p>
+<p>1MINUTE is a single-page web application for predicting the short-term price of ETH, the Ethereum token, quoted in US dollars.</p>
 <p>Each round:</p>
 <ul>
 <li>lasts <strong>1 minute</strong>;</li>
 <li>opens at the current reference price;</li>
 <li>divides the possible settlement range into <strong>six bands</strong>;</li>
-<li>gives the player a virtual balance beginning at <strong>100 HYPE</strong>;</li>
+<li>gives the player a virtual balance beginning at <strong>100 ETH</strong>;</li>
 <li>allows one or more virtual stakes during the round;</li>
 <li>closes staking when the countdown ends;</li>
 <li>settles using the <strong>median price sampled during the final 15 seconds</strong>;</li>
@@ -61,7 +61,7 @@ hr{border:0;border-top:1.5px dashed var(--line);margin:2.2em 0}li{margin:.35em 0
 <p>The interface shows the current price, price change, chart, band edges, pool sizes, estimated odds, estimated payout, the player&#x27;s bets, and previous round results.</p>
 <h2>3. Market design</h2>
 <h3>3.1 Opening price</h3>
-<p>At the start of a round, 1MINUTE records the current HYPE/USD reference price as <code>P0</code>. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.</p>
+<p>At the start of a round, 1MINUTE records the current ETH/USD reference price as <code>P0</code>. All band boundaries are calculated from that opening price. The boundaries remain fixed for the entire round, even as the live price moves.</p>
 <h3>3.2 Six outcome bands</h3>
 <p>Each inner band is <strong>0.6% wide</strong>. Two outer bands capture larger moves.</p>
 <div class="table-wrap"><table><thead><tr><th>Band</th><th>Name</th><th>Settlement range relative to opening price</th></tr></thead><tbody>
@@ -83,7 +83,7 @@ P0 × 1.012</code></pre>
 <p>Every band begins with a simulated pool representing virtual activity from other participants. Additional simulated stakes may enter during the round. These pools make the odds move and demonstrate an essential prediction-market principle: popular outcomes generally pay less because more winners must share the pool, while unpopular outcomes can pay more when they occur.</p>
 <p>The pools are part of the simulation. They are not deposits from other real users, and 1MINUTE is not a multiplayer market in its current form.</p>
 <h3>3.4 Staking</h3>
-<p>The player selects a band and enters a virtual HYPE amount. Once confirmed:</p>
+<p>The player selects a band and enters a virtual ETH amount. Once confirmed:</p>
 <ul>
 <li>the amount is deducted from the virtual balance;</li>
 <li>the amount is added to that band&#x27;s pool;</li>
@@ -102,8 +102,8 @@ P0 × 1.012</code></pre>
 <h2>5. Payout mathematics</h2>
 <p>Let:</p>
 <ul>
-<li><code>T</code> = total virtual HYPE staked across all six bands;</li>
-<li><code>W</code> = total virtual HYPE staked in the winning band;</li>
+<li><code>T</code> = total virtual ETH staked across all six bands;</li>
+<li><code>W</code> = total virtual ETH staked in the winning band;</li>
 <li><code>S</code> = the player&#x27;s winning stake;</li>
 <li><code>F</code> = protocol fee rate, currently <code>1%</code>.</li>
 </ul>
@@ -116,18 +116,18 @@ P0 × 1.012</code></pre>
 <h3>Example</h3>
 <p>Suppose:</p>
 <ul>
-<li>total pool: 600 virtual HYPE;</li>
-<li>winning-band pool: 150 virtual HYPE;</li>
-<li>player&#x27;s winning stake: 10 virtual HYPE;</li>
+<li>total pool: 600 virtual ETH;</li>
+<li>winning-band pool: 150 virtual ETH;</li>
+<li>player&#x27;s winning stake: 10 virtual ETH;</li>
 <li>fee: 1%.</li>
 </ul>
 <p>Then:</p>
-<pre><code>Distributable pool = 600 × 0.99 = 594 HYPE
-Player payout      = 10 × 594 / 150 = 39.60 HYPE
-Net result         = 39.60 − 10 = +29.60 HYPE</code></pre>
+<pre><code>Distributable pool = 600 × 0.99 = 594 ETH
+Player payout      = 10 × 594 / 150 = 39.60 ETH
+Net result         = 39.60 − 10 = +29.60 ETH</code></pre>
 <p>Odds shown before settlement are estimates because simulated pool activity and additional player stakes can change <code>T</code> and <code>W</code> before the round closes.</p>
 <h2>6. Price feed and fallback</h2>
-<p>When available, 1MINUTE reads the HYPE/USD price from CoinGecko&#x27;s public API. The interface labels the feed state so the player can distinguish live market data from fallback data.</p>
+<p>When available, 1MINUTE reads the ETH/USD price from CoinGecko&#x27;s public API. The interface labels the feed state so the player can distinguish live market data from fallback data.</p>
 <p>If the public feed cannot be reached, the application switches to a clearly labelled simulated feed. This keeps the educational game playable during API outages or rate limits, but simulated-feed rounds should not be interpreted as predictions about the real market.</p>
 <p>The current design depends on one public price source. A production market would require a stronger oracle design, such as multiple independent sources, freshness checks, deviation limits, signed observations, and a published dispute process.</p>
 <h2>7. Architecture</h2>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/assets/1minute-logo.png" />
-    <title>1MINUTE — Call HYPE's next minute</title>
+    <title>1MINUTE — Call ETH's next minute</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -436,7 +436,7 @@
         <div class="topbar-spacer"></div>
         <div class="balance-box">
           <span class="lbl">Play balance</span>
-          <span class="val mono"><span id="balanceVal">100.00</span> <small>HYPE</small></span>
+          <span class="val mono"><span id="balanceVal">100.00</span> <small>ETH</small></span>
           <button class="btn-reset" id="resetBtn" type="button">Refill to 100</button>
         </div>
       </div>
@@ -448,7 +448,7 @@
         <div>
           <div class="brand-kicker">Six bands · Sixty seconds · One call</div>
           <div class="brand-name">1MINUTE</div>
-          <p class="brand-tag">Call where HYPE lands in the next minute.</p>
+          <p class="brand-tag">Call where ETH lands in the next minute.</p>
           <div class="ca-box" aria-label="1MINUTE contract address">
             <div class="ca-label">Contract Address (CA)</div>
             <div class="ca-row">
@@ -459,7 +459,7 @@
         </div>
       </section>
       <div class="intro">
-        <p>Hi. Quick intro before you start betting fake money: <b>I'm a person, I built this over a couple of nights,</b> and it's a HYPE prediction game that needs no wallet and no real money. Pick where the price lands in one minute, win fake HYPE, feel briefly clever. <span class="sig-inline">That's the whole pitch. The game's below.</span></p>
+        <p>Hi. Quick intro before you start betting fake money: <b>I'm a person, I built this over a couple of nights,</b> and it's a ETH prediction game that needs no wallet and no real money. Pick where the price lands in one minute, win fake ETH, feel briefly clever. <span class="sig-inline">That's the whole pitch. The game's below.</span></p>
         <div class="intro-scribble hand" aria-hidden="true">still can't call the next minute to save my life, btw</div>
       </div>
 
@@ -468,7 +468,7 @@
           <section class="panel panel-pad" aria-label="Round in progress">
             <div class="round-head">
               <div>
-                <p class="round-title">This round · HYPE/USD</p>
+                <p class="round-title">This round · ETH/USD</p>
                 <div class="price-big mono" id="priceNow">$–</div>
                 <div class="price-sub">
                   <span class="chg mono" id="priceChg">–</span>
@@ -483,12 +483,12 @@
             <div class="progress" aria-hidden="true"><div id="progressBar" style="width:100%"></div></div>
             <div class="round-meta">
               <span>Pool so far: <b class="mono" id="totalPool">–</b></span>
-              <span>You've got riding: <b class="mono" id="myStakeTotal">0.00 HYPE</b></span>
+              <span>You've got riding: <b class="mono" id="myStakeTotal">0.00 ETH</b></span>
               <span>Fee: <b>1%</b>, off the pool before winners split it</span>
             </div>
 
             <div class="chart-box">
-              <svg id="chart" viewBox="0 0 640 190" preserveAspectRatio="none" role="img" aria-label="Chart of HYPE moving during this round"></svg>
+              <svg id="chart" viewBox="0 0 640 190" preserveAspectRatio="none" role="img" aria-label="Chart of ETH moving during this round"></svg>
               <div class="chart-cap">Dashed lines are the band edges. And no, the settle price isn't just the last tick — it's the median of the final 15 seconds. I added that after one dumb spike decided a test round. Still annoyed about it.</div>
             </div>
 
@@ -496,7 +496,7 @@
 
             <div class="bands-head">
               <h2>Where does it land?</h2>
-              <p>Six bands, each 0.6% wide. Call where HYPE's sitting when the clock dies. That's the entire game — I checked, there isn't more game.</p>
+              <p>Six bands, each 0.6% wide. Call where ETH's sitting when the clock dies. That's the entire game — I checked, there isn't more game.</p>
             </div>
             <div class="bands" id="bandsGrid"></div>
           </section>
@@ -511,17 +511,17 @@
 
         <aside class="side">
           <section class="panel panel-pad" aria-label="Place a bet">
-            <h2>Put some HYPE on it</h2>
-            <p class="hint">Tap a band over there, type an amount, hit the big white button. The HYPE leaves your balance the second the bet lands, and if you win, the payout just shows up when the round ends. No take-backs mid-round — I never built a take-back button.</p>
+            <h2>Put some ETH on it</h2>
+            <p class="hint">Tap a band over there, type an amount, hit the big white button. The ETH leaves your balance the second the bet lands, and if you win, the payout just shows up when the round ends. No take-backs mid-round — I never built a take-back button.</p>
             <div class="sel-band">
               <div class="sb-name" id="selName">–</div>
               <div class="sb-range mono" id="selRange">–</div>
             </div>
-            <label class="f-label" for="amountInput">How much? (fake HYPE — spend it like you mean it)</label>
+            <label class="f-label" for="amountInput">How much? (fake ETH — spend it like you mean it)</label>
             <div class="amount-row">
               <div class="amount-wrap">
                 <input id="amountInput" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="formErr" />
-                <span class="unit">HYPE</span>
+                <span class="unit">ETH</span>
               </div>
             </div>
             <div class="chips" role="group" aria-label="Quick amounts">
@@ -558,8 +558,8 @@
         <h2>Why I built this</h2>
         <div class="why-grid">
           <div class="prose">
-            <p>I kept getting into arguments about where HYPE was heading next. Not sensible long-term arguments — dumb, specific ones. "It's up in the next minute." "No it isn't." Nobody ever wrote anything down, so nobody ever had to admit they were wrong. It was a terrible system.</p>
-            <p>Then I poked around a real prediction market — a HYPE one, running on actual money — and thought: I want this, minus the part where being wrong costs me real cash. So I built a <s>serious forecasting platform</s> toy version. Fake HYPE, real bragging rights, and rounds short enough that you can't hide behind "well, long term though…"</p>
+            <p>I kept getting into arguments about where ETH was heading next. Not sensible long-term arguments — dumb, specific ones. "It's up in the next minute." "No it isn't." Nobody ever wrote anything down, so nobody ever had to admit they were wrong. It was a terrible system.</p>
+            <p>Then I poked around a real prediction market — a ETH one, running on actual money — and thought: I want this, minus the part where being wrong costs me real cash. So I built a <s>serious forecasting platform</s> toy version. Fake ETH, real bragging rights, and rounds short enough that you can't hide behind "well, long term though…"</p>
             <p>Everything runs right here in your browser. No account, no wallet connect, nobody to email when you lose. Especially not me.</p>
           </div>
           <div>
@@ -577,13 +577,13 @@
             <span class="num">1</span>
             <div>
               <h3>The round opens, the bands get drawn</h3>
-              <p>Each round starts at whatever HYPE costs that exact second. Four bands get drawn around it, each 0.6% wide — two below, two above — and the two outer bands catch anything that runs further than ±1.2%.</p>
+              <p>Each round starts at whatever ETH costs that exact second. Four bands get drawn around it, each 0.6% wide — two below, two above — and the two outer bands catch anything that runs further than ±1.2%.</p>
             </div>
           </div>
           <div class="step">
             <span class="num">2</span>
             <div>
-              <h3>You pick a band and put HYPE on it</h3>
+              <h3>You pick a band and put ETH on it</h3>
               <p>Your payout depends on your share of the winning band's pool versus the whole round's pool. Which is a long way of saying: quiet bands pay better. The band nobody wants is the one that pays like crazy on the rare day it hits.</p>
             </div>
           </div>
@@ -598,7 +598,7 @@
             <span class="num">4</span>
             <div>
               <h3>Winners split the pot</h3>
-              <p>Whichever band the settle price lands in wins. The whole pool, minus the 1% fee, gets split between the winners in proportion to what they put in. Your band missed? Your HYPE stays in the pot. Those are the rules — I wrote them, I have to live with them too.</p>
+              <p>Whichever band the settle price lands in wins. The whole pool, minus the 1% fee, gets split between the winners in proportion to what they put in. Your band missed? Your ETH stays in the pot. Those are the rules — I wrote them, I have to live with them too.</p>
             </div>
           </div>
         </div>
@@ -631,11 +631,11 @@
         <div class="diary">
           <div class="diary-entry">
             <span class="d-date">Dec 5</span>
-            <p>Pulled apart a real-money HYPE prediction market just to see how it ticked. Liked the idea a lot. Did <b>not</b> like the idea of losing actual money to it. Decided to build my own version instead of just staring at theirs.</p>
+            <p>Pulled apart a real-money ETH prediction market just to see how it ticked. Liked the idea a lot. Did <b>not</b> like the idea of losing actual money to it. Decided to build my own version instead of just staring at theirs.</p>
           </div>
           <div class="diary-entry">
             <span class="d-date">Dec 6</span>
-            <p>First playable version: six bands, three-minute rounds, 100 fake HYPE to start. Won my very first test round and immediately got suspicious of my own game.</p>
+            <p>First playable version: six bands, three-minute rounds, 100 fake ETH to start. Won my very first test round and immediately got suspicious of my own game.</p>
           </div>
           <div class="diary-entry">
             <span class="d-date">Dec 6</span>
@@ -662,7 +662,7 @@
       </aside>
 
       <footer>
-        <p><b>1MINUTE is a simulator.</b> Every HYPE on this page is play money for figuring out how prediction markets work — no real cash, no wallet connect, no actual betting. Prices come from CoinGecko's public API when it answers; when it doesn't, the page runs a simulated feed instead and labels it as such, up top, where you can see it.</p>
+        <p><b>1MINUTE is a simulator.</b> Every ETH on this page is play money for figuring out how prediction markets work — no real cash, no wallet connect, no actual betting. Prices come from CoinGecko's public API when it answers; when it doesn't, the page runs a simulated feed instead and labels it as such, up top, where you can see it.</p>
         <p>Your balance and round history live in this browser (localStorage) and disappear if you clear the site data. I can't get them back for you. Nobody can. It's just us and the hourglass.</p>
         <p><a href="/whitepaper.html">White Paper</a> · <a href="/docs.html">Documentation</a></p>
       </footer>
@@ -691,7 +691,7 @@
     <div class="modal-back" id="resetModalBack">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
         <h3 id="resetModalTitle">Refill the play money?</h3>
-        <p>You'll be back at <b>100.00 HYPE</b> of play money. Bets already down this round stay down, though — a refill doesn't rescue them. I checked.</p>
+        <p>You'll be back at <b>100.00 ETH</b> of play money. Bets already down this round stay down, though — a refill doesn't rescue them. I checked.</p>
         <div class="modal-btns">
           <button class="btn-ghost" id="resetCancel" type="button">Keep my balance</button>
           <button class="btn-danger" id="resetConfirm" type="button">Yep, refill it</button>
@@ -710,7 +710,7 @@
       var MEDIAN_WINDOW_MS = 15000;   /* jendela median penyelesaian */
       var FEE = 0.01;                 /* biaya protokol 1% */
       var START_BALANCE = 100;
-      var SEED_PRICE = 61.90;         /* harga HYPE terakhir diketahui saat halaman dibuat */
+      var SEED_PRICE = 1465.14;         /* harga ETH terakhir diketahui saat halaman dibuat */
       var LS_BALANCE = "nekoprediksi_balance_v1";
       var LS_HISTORY = "nekoprediksi_history_v1";
       var LS_ROUND_SEQ = "1minute_round_seq_v1";
@@ -722,7 +722,7 @@
         return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       }
       function fmtUSD(n) { return "$" + fmtID(n, 2); }
-      function fmtHYPE(n) { return fmtID(n, 2) + " HYPE"; }
+      function fmtETH(n) { return fmtID(n, 2) + " ETH"; }
       function fmtOdds(x) { return fmtID(x, 2) + "×"; }
       function randn() {
         var s = 0;
@@ -819,11 +819,11 @@
         var ctrl = ("AbortController" in window) ? new AbortController() : null;
         var opts = ctrl ? { signal: ctrl.signal } : {};
         var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
-        fetch("https://api.coingecko.com/api/v3/simple/price?ids=hyperliquid&vs_currencies=usd", opts)
+        fetch("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd", opts)
           .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
           .then(function (j) {
             if (timer) clearTimeout(timer);
-            var p = j && j.hyperliquid && j.hyperliquid.usd;
+            var p = j && j.ethereum && j.ethereum.usd;
             if (typeof p === "number" && p > 0) {
               price = p;
               feedMode = "live";
@@ -970,8 +970,8 @@
         var el = $("priceChg");
         el.textContent = (chg >= 0 ? "▲ +" : "▼ ") + fmtID(chg) + "%";
         el.className = "chg mono " + (chg >= 0 ? "up" : "down");
-        $("totalPool").textContent = fmtHYPE(totalPool());
-        $("myStakeTotal").textContent = fmtHYPE(myStakeTotal());
+        $("totalPool").textContent = fmtETH(totalPool());
+        $("myStakeTotal").textContent = fmtETH(myStakeTotal());
       }
 
       function renderBands() {
@@ -994,10 +994,10 @@
             + '<span class="b-name">' + b.name + '</span>'
             + '<span class="b-range mono">' + b.range + '</span>'
             + '<span class="b-sub">' + b.sub + ' from the open</span>'
-            + '<span class="b-stats"><span class="b-pool">Pool <b class="mono">' + fmtID(b.pool) + '</b> HYPE</span>'
+            + '<span class="b-stats"><span class="b-pool">Pool <b class="mono">' + fmtID(b.pool) + '</b> ETH</span>'
             + '<span class="b-odds mono">' + fmtOdds(odds) + '</span></span>'
             + '<span class="b-share"><div style="width:' + share.toFixed(1) + '%"></div></span>'
-            + '<span class="b-mine">You\'ve got ' + fmtHYPE(mine) + ' riding on this one</span>'
+            + '<span class="b-mine">You\'ve got ' + fmtETH(mine) + ' riding on this one</span>'
             + '</button>';
         });
         grid.innerHTML = html;
@@ -1078,7 +1078,7 @@
         var b = round.bands[selectedBand];
         $("selName").textContent = b.name;
         $("selRange").textContent = b.range + "  ·  " + b.sub;
-        $("estPool").textContent = fmtHYPE(b.pool);
+        $("estPool").textContent = fmtETH(b.pool);
         var amt = currentAmount();
         if (!isFinite(amt) || amt <= 0) {
           var tp = totalPool();
@@ -1089,10 +1089,10 @@
         }
         var payout = estPayoutFor(selectedBand, amt);
         $("estOdds").textContent = fmtOdds(payout / amt);
-        $("estPayout").textContent = fmtHYPE(payout);
+        $("estPayout").textContent = fmtETH(payout);
         var profit = payout - amt;
         var ep = $("estProfit");
-        ep.textContent = (profit >= 0 ? "+" : "") + fmtHYPE(profit);
+        ep.textContent = (profit >= 0 ? "+" : "") + fmtETH(profit);
         ep.className = "mono " + (profit >= 0 ? "pos" : "");
         ep.style.color = profit >= 0 ? "" : "var(--down)";
       }
@@ -1124,7 +1124,7 @@
         var html = "";
         Object.keys(agg).forEach(function (k) {
           var b = round.bands[Number(k)];
-          html += "<li><span class='mb-name'>" + b.name + "</span><span class='mb-amt mono'>" + fmtHYPE(agg[k]) + "</span></li>";
+          html += "<li><span class='mb-name'>" + b.name + "</span><span class='mb-amt mono'>" + fmtETH(agg[k]) + "</span></li>";
         });
         ul.innerHTML = html;
       }
@@ -1137,17 +1137,17 @@
         var title, body;
         if (lastResult.staked <= 0) {
           title = "Round #" + round.id + " — done. You sat this one out.";
-          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b>, landing in the <b>" + winBand.name + "</b> band (" + winBand.range + "). The " + fmtHYPE(lastResult.totalPool) + " pool just got split between the winners, minus the 1% fee. I watched the whole thing. It was fine.";
+          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b>, landing in the <b>" + winBand.name + "</b> band (" + winBand.range + "). The " + fmtETH(lastResult.totalPool) + " pool just got split between the winners, minus the 1% fee. I watched the whole thing. It was fine.";
         } else if (lastResult.payout > 0) {
           cls += " win";
           title = "Called it. Your band hit.";
-          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b> — right inside the <b>" + winBand.name + "</b> band. Your " + fmtHYPE(lastResult.staked) + " came back as <b class='mono'>" + fmtHYPE(lastResult.payout) + "</b>, and it's already sitting in your balance. Screenshot it, nobody will believe you otherwise."
-            + " <span class='big-net mono'>+" + fmtHYPE(lastResult.net) + "</span>";
+          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b> — right inside the <b>" + winBand.name + "</b> band. Your " + fmtETH(lastResult.staked) + " came back as <b class='mono'>" + fmtETH(lastResult.payout) + "</b>, and it's already sitting in your balance. Screenshot it, nobody will believe you otherwise."
+            + " <span class='big-net mono'>+" + fmtETH(lastResult.net) + "</span>";
         } else {
           cls += " lose";
           title = "Nope. Not your band.";
-          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b>, landing in <b>" + winBand.name + "</b> (" + winBand.range + ") instead. Your " + fmtHYPE(lastResult.staked) + " went into the pool for the winners. I'd say it happens to everyone, but that never actually helps. Next round's up in a few seconds."
-            + " <span class='big-net mono'>" + fmtHYPE(lastResult.net) + "</span>";
+          body = "Settled at <b class='mono'>" + fmtUSD(lastResult.settlePrice) + "</b>, landing in <b>" + winBand.name + "</b> (" + winBand.range + ") instead. Your " + fmtETH(lastResult.staked) + " went into the pool for the winners. I'd say it happens to everyone, but that never actually helps. Next round's up in a few seconds."
+            + " <span class='big-net mono'>" + fmtETH(lastResult.net) + "</span>";
         }
         el.className = cls;
         el.innerHTML = "<h3>" + title + "</h3><p>" + body + "</p>";
@@ -1160,12 +1160,12 @@
         histData.slice(0, 15).forEach(function (h) {
           var netHtml;
           if (h.net === null || h.net === undefined) netHtml = "<span class='h-net none'>sat this one out</span>";
-          else if (h.net >= 0) netHtml = "<span class='h-net win mono'>+" + fmtHYPE(h.net) + "</span>";
-          else netHtml = "<span class='h-net lose mono'>" + fmtHYPE(h.net) + "</span>";
+          else if (h.net >= 0) netHtml = "<span class='h-net win mono'>+" + fmtETH(h.net) + "</span>";
+          else netHtml = "<span class='h-net lose mono'>" + fmtETH(h.net) + "</span>";
           var when = new Date(h.time).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
           html += "<div class='hist-item'>"
             + "<span class='h-round'>Round #" + h.id + "</span>"
-            + "<span class='h-detail'>Opened <b class='mono'>" + fmtUSD(h.startPrice) + "</b> → settled <b class='mono'>" + fmtUSD(h.settlePrice) + "</b> · winner: <b>" + h.winBand + "</b> · pool <b class='mono'>" + fmtID(h.totalPool) + " HYPE</b> · " + when + "</span>"
+            + "<span class='h-detail'>Opened <b class='mono'>" + fmtUSD(h.startPrice) + "</b> → settled <b class='mono'>" + fmtUSD(h.settlePrice) + "</b> · winner: <b>" + h.winBand + "</b> · pool <b class='mono'>" + fmtID(h.totalPool) + " ETH</b> · " + when + "</span>"
             + netHtml
             + "</div>";
         });
@@ -1183,16 +1183,16 @@
         if (phase !== "open") { showErr("Too late — this round just locked. The next one's along in a few seconds."); return; }
         var amt = currentAmount();
         if (!isFinite(amt) || amt <= 0) { showErr("That amount doesn't work. Try something like 5."); return; }
-        if (amt > balance) { showErr("You don't have that much — you've got " + fmtHYPE(balance) + ". Bet less, or hit refill up top."); return; }
-        if (amt < 0.1) { showErr("Minimum bet is 0.10 HYPE. I know, I set it. At least that much."); return; }
+        if (amt > balance) { showErr("You don't have that much — you've got " + fmtETH(balance) + ". Bet less, or hit refill up top."); return; }
+        if (amt < 0.1) { showErr("Minimum bet is 0.10 ETH. I know, I set it. At least that much."); return; }
         showErr(null);
         pendingStake = { band: selectedBand, amount: amt };
         var b = round.bands[selectedBand];
         $("mBand").textContent = b.name;
         $("mRange").textContent = b.range;
-        $("mAmount").textContent = fmtHYPE(amt);
-        $("mPayout").textContent = fmtHYPE(estPayoutFor(selectedBand, amt));
-        $("mBalanceAfter").textContent = fmtHYPE(balance - amt);
+        $("mAmount").textContent = fmtETH(amt);
+        $("mPayout").textContent = fmtETH(estPayoutFor(selectedBand, amt));
+        $("mBalanceAfter").textContent = fmtETH(balance - amt);
         $("stakeModalBack").className = "modal-back open";
       }
       function closeStakeModal() { $("stakeModalBack").className = "modal-back"; pendingStake = null; }

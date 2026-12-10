@@ -1,13 +1,13 @@
 # 1MINUTE Documentation
 
-1MINUTE is a 1-minute HYPE price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
+1MINUTE is a 1-minute ETH price prediction simulator. All balances are virtual: no wallet, deposit, or real money is required.
 
 - Website: https://nekopredict.pages.dev/
 - White paper: [WHITEPAPER.md](WHITEPAPER.md)
 
 ## How to play
 
-1. Start with **100 virtual HYPE**.
+1. Start with **100 virtual ETH**.
 2. Each round lasts **1 minute**.
 3. Choose one of **6 price bands**, enter a stake, and press **Lock it in**.
 4. Confirmed bets cannot be cancelled.
@@ -42,5 +42,5 @@ Crowded bands usually pay less. Quiet bands can pay more, but they are generally
 - Other participants' pools are simulated, not real players.
 - Balance and history are stored only in the browser through `localStorage`.
 - Clearing browser data may delete the balance and history.
-- The refill button restores the virtual balance to 100 HYPE.
+- The refill button restores the virtual balance to 100 ETH.
 - 1MINUTE is not a trading platform, gambling service, investment product, or source of financial advice.
